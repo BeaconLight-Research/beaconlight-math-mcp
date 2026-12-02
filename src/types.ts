@@ -27,8 +27,18 @@ export interface PreprintEntry {
   github_url: string;
   pdf_url?: string;
   tex_url?: string;
+  walkthrough_url?: string;
+  walkthrough_title?: string;
   companion_repo?: string;
   doi?: string;
+}
+
+export interface VisualWalkthroughEntry {
+  slug: string;
+  title: string;
+  url: string;
+  summary: string;
+  related_papers: string[];
 }
 
 export interface SolvedConjectureEntry {
@@ -134,6 +144,7 @@ export interface CorpusStats {
   verified_disproofs: number;
   zenodo_archived_papers: number;
   public_repositories: number;
+  visual_walkthroughs: number;
 }
 
 export interface CorpusIndex {
@@ -145,8 +156,10 @@ export interface CorpusIndex {
   license_manuscripts: string;
   toolchain: string;
   allowed_axioms: string[];
+  skills_repo: string;
   stats: CorpusStats;
   repositories: RepositoryEntry[];
+  visual_walkthroughs: VisualWalkthroughEntry[];
   preprints: PreprintEntry[];
   solved_conjectures: SolvedConjectureEntry[];
   archive_bundles: ArchiveBundleEntry[];

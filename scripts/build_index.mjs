@@ -40,6 +40,44 @@ const SOLVED_DIR = parseArg(
 const PREPRINTS_REPO_URL =
   "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027";
 const SOLVED_REPO_URL = "https://github.com/idirectships/solved-conjectures";
+const BLOG_BASE_URL = "https://beaconlightresearch.org/blog";
+const DRUSTACK_SKILLS_REPO_URL =
+  "https://github.com/Garman-Unified-Systems/drustack-skills";
+
+const VISUAL_WALKTHROUGHS = [
+  {
+    slug: "erdos-128-beating-the-triangle-record",
+    title: "How We Beat a Published World Record on Erdős Problem #128",
+    url: `${BLOG_BASE_URL}/erdos-128-beating-the-triangle-record.html`,
+    summary:
+      "Plain-English, visual step-by-step walkthrough of how BeaconLight Research improved the universal bound on Erdős Problem #128 from 0.024842 to 2449/100000 (and 76/3125 across all 20/20 dense boxes) using exact rational Cholesky certificates and Lean 4.33.1.",
+    related_papers: ["2027-02-erdos-128"],
+  },
+  {
+    slug: "higher-dimensional-crystals-and-marbles",
+    title: "Packing Marbles on 11D Spheres & Chopping the 120-Vertex 600-Cell",
+    url: `${BLOG_BASE_URL}/higher-dimensional-crystals-and-marbles.html`,
+    summary:
+      "Visual guide to BeaconLight Research's discrete geometry and polytope proofs: 4D-11D antiprism spherical codes, tight-frame collapse at (2,1) and (4,4), and exact Distance-Laplacian Brouwer verification across the 24-cell, 5-demicube, Schläfli 2_21, and 120-vertex 600-cell (366 ± 12√5).",
+    related_papers: [
+      "2027-04-tammes-spherical-codes",
+      "2027-05-borsuk-distlap-polytopes",
+    ],
+  },
+  {
+    slug: "klein-1023-coordinates-and-twin-networks",
+    title:
+      "Checking a 150-Year-Old 633-Term Geometry Monster in 11 Seconds — And Telling 'Twin' Networks Apart",
+    url: `${BLOG_BASE_URL}/klein-1023-coordinates-and-twin-networks.html`,
+    summary:
+      "Visual walkthrough of verifying the 633-term integer witness across 1,023 coordinates for Klein eightfolds (e = 2046) in 11.14 seconds inside core Lean 4.33.1 with zero Mathlib (plus e = 220), and separating cospectral twin networks: the 4x4 Rook graph (32) vs. the Shrikhande graph (576/17).",
+    related_papers: [
+      "2027-05-klein-e2046-lean4",
+      "2027-02-klein-e220",
+      "2027-03-cospectral-srg",
+    ],
+  },
+];
 
 const PREPRINT_METADATA = {
   "2027-01-qnm-scc": {
@@ -617,6 +655,13 @@ const PUBLIC_REPOSITORIES = [
     summary:
       "8 manuscripts covering Cazenave #643, Lew Section 7.2 signless Brouwer disproof, Nikiforov A_alpha, distance-Laplacian & distance-A_alpha rank transitions, Duval-Reiner minima, Steklov gap; 8 Zenodo-archived manuscripts.",
   },
+  {
+    slug: "drustack-skills",
+    url: DRUSTACK_SKILLS_REPO_URL,
+    msc2020: ["68V20", "68T01"],
+    summary:
+      "Harness-neutral library of 23 executable AI operator skills, multi-model verification loops, security audit gates, and formal-verification protocols supporting BeaconLight Research proof pipelines.",
+  },
 ];
 
 function main() {
@@ -660,6 +705,9 @@ function main() {
     const hasPdf = fs.existsSync(path.join(dirPath, "main.pdf"));
     const hasTex = fs.existsSync(path.join(dirPath, "main.tex"));
     const mods = leanModules.filter((m) => m.preprint_slug === slug);
+    const walkthrough = VISUAL_WALKTHROUGHS.find((w) =>
+      w.related_papers.includes(slug)
+    );
 
     return {
       slug,
@@ -688,6 +736,8 @@ function main() {
       github_url: `${PREPRINTS_REPO_URL}/tree/main/${slug}`,
       pdf_url: hasPdf ? `${PREPRINTS_REPO_URL}/blob/main/${slug}/main.pdf` : undefined,
       tex_url: hasTex ? `${PREPRINTS_REPO_URL}/blob/main/${slug}/main.tex` : undefined,
+      walkthrough_url: walkthrough?.url,
+      walkthrough_title: walkthrough?.title,
       companion_repo: meta.companion_repo,
       doi: meta.doi,
     };
@@ -705,6 +755,7 @@ function main() {
     license_manuscripts: "CC-BY-4.0",
     toolchain: "Lean 4.33.1",
     allowed_axioms: ["propext", "Classical.choice", "Quot.sound"],
+    skills_repo: DRUSTACK_SKILLS_REPO_URL,
     stats: {
       preprints_2027_manuscripts: preprints.filter((p) => p.has_pdf).length,
       preprints_2027_entries: preprints.length,
@@ -719,8 +770,10 @@ function main() {
       verified_disproofs: VERIFIED_DISPROOFS.length,
       zenodo_archived_papers: 42,
       public_repositories: PUBLIC_REPOSITORIES.length,
+      visual_walkthroughs: VISUAL_WALKTHROUGHS.length,
     },
     repositories: PUBLIC_REPOSITORIES,
+    visual_walkthroughs: VISUAL_WALKTHROUGHS,
     preprints,
     solved_conjectures: flagship,
     archive_bundles: companionBundles,

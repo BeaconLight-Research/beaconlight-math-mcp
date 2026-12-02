@@ -11,6 +11,7 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "skills_repo": "https://github.com/Garman-Unified-Systems/drustack-skills",
   "stats": {
     "preprints_2027_manuscripts": 8,
     "preprints_2027_entries": 9,
@@ -24,7 +25,8 @@
     "solved_conjectures_unconditionally_closed_problems": 18,
     "verified_disproofs": 9,
     "zenodo_archived_papers": 42,
-    "public_repositories": 7
+    "public_repositories": 8,
+    "visual_walkthroughs": 3
   },
   "repositories": [
     {
@@ -111,6 +113,47 @@
         "68V20"
       ],
       "summary": "8 manuscripts covering Cazenave #643, Lew Section 7.2 signless Brouwer disproof, Nikiforov A_alpha, distance-Laplacian & distance-A_alpha rank transitions, Duval-Reiner minima, Steklov gap; 8 Zenodo-archived manuscripts."
+    },
+    {
+      "slug": "drustack-skills",
+      "url": "https://github.com/Garman-Unified-Systems/drustack-skills",
+      "msc2020": [
+        "68V20",
+        "68T01"
+      ],
+      "summary": "Harness-neutral library of 23 executable AI operator skills, multi-model verification loops, security audit gates, and formal-verification protocols supporting BeaconLight Research proof pipelines."
+    }
+  ],
+  "visual_walkthroughs": [
+    {
+      "slug": "erdos-128-beating-the-triangle-record",
+      "title": "How We Beat a Published World Record on Erdős Problem #128",
+      "url": "https://beaconlightresearch.org/blog/erdos-128-beating-the-triangle-record.html",
+      "summary": "Plain-English, visual step-by-step walkthrough of how BeaconLight Research improved the universal bound on Erdős Problem #128 from 0.024842 to 2449/100000 (and 76/3125 across all 20/20 dense boxes) using exact rational Cholesky certificates and Lean 4.33.1.",
+      "related_papers": [
+        "2027-02-erdos-128"
+      ]
+    },
+    {
+      "slug": "higher-dimensional-crystals-and-marbles",
+      "title": "Packing Marbles on 11D Spheres & Chopping the 120-Vertex 600-Cell",
+      "url": "https://beaconlightresearch.org/blog/higher-dimensional-crystals-and-marbles.html",
+      "summary": "Visual guide to BeaconLight Research's discrete geometry and polytope proofs: 4D-11D antiprism spherical codes, tight-frame collapse at (2,1) and (4,4), and exact Distance-Laplacian Brouwer verification across the 24-cell, 5-demicube, Schläfli 2_21, and 120-vertex 600-cell (366 ± 12√5).",
+      "related_papers": [
+        "2027-04-tammes-spherical-codes",
+        "2027-05-borsuk-distlap-polytopes"
+      ]
+    },
+    {
+      "slug": "klein-1023-coordinates-and-twin-networks",
+      "title": "Checking a 150-Year-Old 633-Term Geometry Monster in 11 Seconds — And Telling 'Twin' Networks Apart",
+      "url": "https://beaconlightresearch.org/blog/klein-1023-coordinates-and-twin-networks.html",
+      "summary": "Visual walkthrough of verifying the 633-term integer witness across 1,023 coordinates for Klein eightfolds (e = 2046) in 11.14 seconds inside core Lean 4.33.1 with zero Mathlib (plus e = 220), and separating cospectral twin networks: the 4x4 Rook graph (32) vs. the Shrikhande graph (576/17).",
+      "related_papers": [
+        "2027-05-klein-e2046-lean4",
+        "2027-02-klein-e220",
+        "2027-03-cospectral-srg"
+      ]
     }
   ],
   "preprints": [
@@ -209,6 +252,8 @@
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-02-erdos-128",
       "pdf_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-02-erdos-128/main.pdf",
       "tex_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-02-erdos-128/main.tex",
+      "walkthrough_url": "https://beaconlightresearch.org/blog/erdos-128-beating-the-triangle-record.html",
+      "walkthrough_title": "How We Beat a Published World Record on Erdős Problem #128",
       "companion_repo": "https://github.com/BeaconLight-Research/erdos-170-19-610-certified-proofs"
     },
     {
@@ -244,7 +289,9 @@
       ],
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-02-klein-e220",
       "pdf_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-02-klein-e220/main.pdf",
-      "tex_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-02-klein-e220/main.tex"
+      "tex_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-02-klein-e220/main.tex",
+      "walkthrough_url": "https://beaconlightresearch.org/blog/klein-1023-coordinates-and-twin-networks.html",
+      "walkthrough_title": "Checking a 150-Year-Old 633-Term Geometry Monster in 11 Seconds — And Telling 'Twin' Networks Apart"
     },
     {
       "slug": "2027-03-alan-lew-conjecture-1-5",
@@ -317,6 +364,8 @@
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-03-cospectral-srg",
       "pdf_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-03-cospectral-srg/main.pdf",
       "tex_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-03-cospectral-srg/main.tex",
+      "walkthrough_url": "https://beaconlightresearch.org/blog/klein-1023-coordinates-and-twin-networks.html",
+      "walkthrough_title": "Checking a 150-Year-Old 633-Term Geometry Monster in 11 Seconds — And Telling 'Twin' Networks Apart",
       "companion_repo": "https://github.com/BeaconLight-Research/quantum-mub10-ame84-and-borsuk4"
     },
     {
@@ -361,7 +410,9 @@
       ],
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-04-tammes-spherical-codes",
       "pdf_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/main.pdf",
-      "tex_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/main.tex"
+      "tex_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/main.tex",
+      "walkthrough_url": "https://beaconlightresearch.org/blog/higher-dimensional-crystals-and-marbles.html",
+      "walkthrough_title": "Packing Marbles on 11D Spheres & Chopping the 120-Vertex 600-Cell"
     },
     {
       "slug": "2027-05-borsuk-distlap-polytopes",
@@ -406,6 +457,8 @@
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-05-borsuk-distlap-polytopes",
       "pdf_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/main.pdf",
       "tex_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/main.tex",
+      "walkthrough_url": "https://beaconlightresearch.org/blog/higher-dimensional-crystals-and-marbles.html",
+      "walkthrough_title": "Packing Marbles on 11D Spheres & Chopping the 120-Vertex 600-Cell",
       "companion_repo": "https://github.com/BeaconLight-Research/quantum-mub10-ame84-and-borsuk4"
     },
     {
@@ -439,7 +492,9 @@
           "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-klein-e2046-lean4/KleinE2046Skeleton.lean"
         }
       ],
-      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-05-klein-e2046-lean4"
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-05-klein-e2046-lean4",
+      "walkthrough_url": "https://beaconlightresearch.org/blog/klein-1023-coordinates-and-twin-networks.html",
+      "walkthrough_title": "Checking a 150-Year-Old 633-Term Geometry Monster in 11 Seconds — And Telling 'Twin' Networks Apart"
     }
   ],
   "solved_conjectures": [

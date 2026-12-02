@@ -65,6 +65,19 @@ describe("beaconlight-math-mcp (InMemory MCP Transport)", () => {
     assert.equal(data1.corpus_stats.lean4_modules_2027, 9);
     assert.equal(data1.corpus_stats.lean4_theorems_2027, 107);
     assert.equal(data1.corpus_stats.zenodo_archived_papers, 42);
+    assert.equal(data1.corpus_stats.visual_walkthroughs, 3);
+    const erdos128 = data1.results.find((r: any) => r.slug === "2027-02-erdos-128");
+    assert.equal(
+      erdos128.walkthrough_url,
+      "https://beaconlightresearch.org/blog/erdos-128-beating-the-triangle-record.html"
+    );
+    assert.ok(
+      data1.visual_walkthroughs.some(
+        (w: any) =>
+          w.url ===
+          "https://beaconlightresearch.org/blog/erdos-128-beating-the-triangle-record.html"
+      )
+    );
 
     const res2 = await client.callTool({
       name: "search_papers",
@@ -102,6 +115,42 @@ describe("beaconlight-math-mcp (InMemory MCP Transport)", () => {
       arguments: { slug: "nonexistent-slug-xyz" },
     });
     assert.equal(missing.isError, true);
+
+    const walkthroughExpectations: Array<[string, string]> = [
+      [
+        "2027-02-erdos-128",
+        "https://beaconlightresearch.org/blog/erdos-128-beating-the-triangle-record.html",
+      ],
+      [
+        "2027-04-tammes-spherical-codes",
+        "https://beaconlightresearch.org/blog/higher-dimensional-crystals-and-marbles.html",
+      ],
+      [
+        "2027-05-borsuk-distlap-polytopes",
+        "https://beaconlightresearch.org/blog/higher-dimensional-crystals-and-marbles.html",
+      ],
+      [
+        "2027-05-klein-e2046-lean4",
+        "https://beaconlightresearch.org/blog/klein-1023-coordinates-and-twin-networks.html",
+      ],
+      [
+        "2027-02-klein-e220",
+        "https://beaconlightresearch.org/blog/klein-1023-coordinates-and-twin-networks.html",
+      ],
+      [
+        "2027-03-cospectral-srg",
+        "https://beaconlightresearch.org/blog/klein-1023-coordinates-and-twin-networks.html",
+      ],
+    ];
+    for (const [slug, expectedUrl] of walkthroughExpectations) {
+      const wRes = await client.callTool({
+        name: "get_paper",
+        arguments: { slug },
+      });
+      const wData = parseToolJson(wRes);
+      assert.equal(wData.paper.walkthrough_url, expectedUrl);
+      assert.equal(wData.visual_walkthrough?.url, expectedUrl);
+    }
   });
 
   it("search_lean_theorems indexes all 107 public Lean 4.33.1 theorems with 0 sorry", async () => {
@@ -175,6 +224,20 @@ describe("beaconlight-math-mcp (InMemory MCP Transport)", () => {
     const globalData = parseToolJson(globalRes);
     assert.equal(globalData.toolchain, "Lean 4.33.1");
     assert.equal(globalData.contact.email, "dru@drewgarman.dev");
+    assert.equal(
+      globalData.verification_skills_repo,
+      "https://github.com/Garman-Unified-Systems/drustack-skills"
+    );
+    assert.equal(
+      globalData.repositories.drustack_skills,
+      "https://github.com/Garman-Unified-Systems/drustack-skills"
+    );
+    assert.ok(
+      globalData.commands.clone_verification_skills.includes(
+        "https://github.com/Garman-Unified-Systems/drustack-skills.git"
+      )
+    );
+    assert.equal(globalData.visual_walkthroughs.length, 3);
     assert.ok(globalData.commands.core_lean_zero_mathlib.length === 2);
     assert.ok(globalData.commands.mathlib_modules.length === 7);
 
@@ -183,6 +246,14 @@ describe("beaconlight-math-mcp (InMemory MCP Transport)", () => {
       arguments: { slug: "2027-02-klein-e220" },
     });
     const targetedData = parseToolJson(targetedRes);
+    assert.equal(
+      targetedData.verification_skills_repo,
+      "https://github.com/Garman-Unified-Systems/drustack-skills"
+    );
+    assert.equal(
+      targetedData.walkthrough_url,
+      "https://beaconlightresearch.org/blog/klein-1023-coordinates-and-twin-networks.html"
+    );
     assert.ok(
       targetedData.commands.some((c: string) =>
         c.includes("lean 2027-02-klein-e220/Challenge/Basic.lean")
@@ -204,6 +275,26 @@ describe("beaconlight-math-mcp (Cloudflare Worker Streamable HTTP)", () => {
     const llmsText = await llmsResp.text();
     assert.ok(llmsText.includes("search_lean_theorems"));
     assert.ok(llmsText.includes("dru@drewgarman.dev"));
+    assert.ok(
+      llmsText.includes(
+        "https://beaconlightresearch.org/blog/erdos-128-beating-the-triangle-record.html"
+      )
+    );
+    assert.ok(
+      llmsText.includes(
+        "https://beaconlightresearch.org/blog/higher-dimensional-crystals-and-marbles.html"
+      )
+    );
+    assert.ok(
+      llmsText.includes(
+        "https://beaconlightresearch.org/blog/klein-1023-coordinates-and-twin-networks.html"
+      )
+    );
+    assert.ok(
+      llmsText.includes(
+        "https://github.com/Garman-Unified-Systems/drustack-skills"
+      )
+    );
   });
 
   it("handles stateless MCP JSON-RPC requests at /mcp", async () => {

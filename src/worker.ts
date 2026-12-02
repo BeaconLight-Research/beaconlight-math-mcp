@@ -50,6 +50,14 @@ function buildLlmsTxt(): string {
     `## Primary Public Repositories`,
     ...CORPUS.repositories.map((r) => `- ${r.url} (${r.msc2020.join(", ")})`),
     ``,
+    `## Visual Walkthrough Guides (${s.visual_walkthroughs})`,
+    ...CORPUS.visual_walkthroughs.map(
+      (w) => `- ${w.title}: ${w.url} (papers: ${w.related_papers.join(", ")})`
+    ),
+    ``,
+    `## Verification Skills`,
+    `- DRUstack Skills: ${CORPUS.skills_repo}`,
+    ``,
     `## Contact`,
     `Author: ${CORPUS.author} (${CORPUS.organization}) <${CORPUS.contact}>`,
     ``,

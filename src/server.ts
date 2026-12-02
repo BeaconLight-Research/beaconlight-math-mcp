@@ -117,7 +117,7 @@ export function createBeaconLightMcpServer(): McpServer {
     {
       title: "Search BeaconLight Mathematical Papers & Conjectures",
       description:
-        "Search all BeaconLight Research 2027 arXiv preprints, solved conjectures, disproofs, and archive bundles by keyword, MSC2020 code, or resolution status.",
+        "Search all BeaconLight Research 2027 arXiv preprints, solved conjectures, disproofs, archive bundles, and visual walkthrough guides by keyword, MSC2020 code, or resolution status.",
       inputSchema: {
         query: z
           .string()
@@ -165,6 +165,12 @@ export function createBeaconLightMcpServer(): McpServer {
             "exact_result" in paper ? paper.exact_result : "",
             "prior_benchmark" in paper ? paper.prior_benchmark : "",
             "arxiv_categories" in paper ? paper.arxiv_categories.join(" ") : "",
+            "walkthrough_title" in paper && paper.walkthrough_title
+              ? paper.walkthrough_title
+              : "",
+            "walkthrough_url" in paper && paper.walkthrough_url
+              ? paper.walkthrough_url
+              : "",
           ].join(" ");
           return matchesQuery(searchable, query);
         })
@@ -177,8 +183,22 @@ export function createBeaconLightMcpServer(): McpServer {
           exact_result: "exact_result" in paper ? paper.exact_result : undefined,
           scope: paper.scope,
           github_url: paper.github_url,
+          walkthrough_url:
+            "walkthrough_url" in paper ? paper.walkthrough_url : undefined,
+          walkthrough_title:
+            "walkthrough_title" in paper ? paper.walkthrough_title : undefined,
           doi: "doi" in paper ? paper.doi : undefined,
         }));
+
+      const matchedSlugs = new Set(results.map((r) => r.slug));
+      const matchingWalkthroughs = CORPUS.visual_walkthroughs.filter(
+        (w) =>
+          w.related_papers.some((slug) => matchedSlugs.has(slug)) ||
+          matchesQuery(
+            `${w.slug} ${w.title} ${w.summary} ${w.url} ${w.related_papers.join(" ")}`,
+            query
+          )
+      );
 
       return {
         content: [
@@ -190,6 +210,7 @@ export function createBeaconLightMcpServer(): McpServer {
                 filters: { msc_code: msc_code ?? null, status: status ?? null },
                 count: results.length,
                 corpus_stats: CORPUS.stats,
+                visual_walkthroughs: matchingWalkthroughs,
                 results,
               },
               null,
@@ -207,7 +228,7 @@ export function createBeaconLightMcpServer(): McpServer {
     {
       title: "Get Paper or Conjecture Details",
       description:
-        "Retrieve exact theorem statements, bounds, prior benchmark comparisons, unconditional vs. conditional scope, Lean 4.33.1 modules, and PDF/TeX/GitHub URLs for a paper or conjecture bundle by slug.",
+        "Retrieve exact theorem statements, bounds, prior benchmark comparisons, unconditional vs. conditional scope, Lean 4.33.1 modules, visual walkthrough guides, and PDF/TeX/GitHub URLs for a paper or conjecture bundle by slug.",
       inputSchema: {
         slug: z
           .string()
@@ -258,6 +279,11 @@ export function createBeaconLightMcpServer(): McpServer {
         (d) => normalize(d.bundle_slug) === normalize(paper.slug)
       );
 
+      const visualWalkthrough =
+        CORPUS.visual_walkthroughs.find((w) =>
+          w.related_papers.some((s) => normalize(s) === normalize(paper.slug))
+        ) ?? null;
+
       return {
         content: [
           {
@@ -265,6 +291,7 @@ export function createBeaconLightMcpServer(): McpServer {
             text: JSON.stringify(
               {
                 paper,
+                visual_walkthrough: visualWalkthrough,
                 lean4_theorems: relatedTheorems,
                 disproofs: relatedDisproofs,
                 contact: CORPUS.contact,
@@ -492,7 +519,7 @@ export function createBeaconLightMcpServer(): McpServer {
     {
       title: "Get 30-Second Independent Verification Guide",
       description:
-        "Return exact Lean 4.33.1 independent verification commands, axiom audit commands, and mathematician peer-review contact details (optionally scoped to a specific paper or bundle slug).",
+        "Return exact Lean 4.33.1 independent verification commands, axiom audit commands, DRUstack verification skills repository links, and mathematician peer-review contact details (optionally scoped to a specific paper or bundle slug).",
       inputSchema: {
         slug: z
           .string()
@@ -511,6 +538,7 @@ export function createBeaconLightMcpServer(): McpServer {
           "0 sorry, 0 admit, 0 native_decide (Lean.ofReduceBool), 0 custom axioms.",
         axiom_audit_command:
           "grep -rnE '\\b(sorry|admit|native_decide)\\b|^axiom\\b' --include='*.lean' .",
+        verification_skills_repo: CORPUS.skills_repo,
         contact: {
           author: CORPUS.author,
           organization: CORPUS.organization,
@@ -533,7 +561,9 @@ export function createBeaconLightMcpServer(): McpServer {
                       "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027",
                     solved_conjectures:
                       "https://github.com/idirectships/solved-conjectures",
+                    drustack_skills: CORPUS.skills_repo,
                   },
+                  visual_walkthroughs: CORPUS.visual_walkthroughs,
                   commands: {
                     clone_preprints:
                       "git clone https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027.git && cd beaconlight-lean4-preprints-2027",
@@ -548,6 +578,8 @@ export function createBeaconLightMcpServer(): McpServer {
                       "git clone https://github.com/idirectships/solved-conjectures.git && cd solved-conjectures && ./scripts/verify_all.sh --python-only",
                     solved_conjectures_full_lean:
                       "MATHLIB_PROJECT_DIR=/path/to/mathlib4 ./scripts/verify_all.sh --require-lean",
+                    clone_verification_skills:
+                      `git clone ${CORPUS.skills_repo}.git && cd drustack-skills && shasum -a 256 -c skills/MANIFEST.sha256`,
                   },
                 },
                 null,
@@ -618,6 +650,8 @@ export function createBeaconLightMcpServer(): McpServer {
                 slug: paper.slug,
                 title: paper.title,
                 github_url: paper.github_url,
+                walkthrough_url:
+                  "walkthrough_url" in paper ? paper.walkthrough_url : undefined,
                 scope: paper.scope,
                 ...baseGuide,
                 commands: targetCommands,
