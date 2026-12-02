@@ -14,9 +14,9 @@
   "skills_repo": "https://github.com/Garman-Unified-Systems/drustack-skills",
   "stats": {
     "preprints_2027_manuscripts": 8,
-    "preprints_2027_entries": 9,
-    "lean4_modules_2027": 10,
-    "lean4_theorems_2027": 145,
+    "preprints_2027_entries": 11,
+    "lean4_modules_2027": 12,
+    "lean4_theorems_2027": 211,
     "sorry_count": 0,
     "native_decide_count": 0,
     "custom_axioms": 0,
@@ -37,10 +37,11 @@
         "05C35",
         "14C30",
         "05C50",
+        "52C10",
         "52C17",
         "68V20"
       ],
-      "summary": "8 arXiv-ready 2027 preprints and 10 Lean 4.33.1 modules (145 public proven declarations: 134 theorems + 11 helper lemmas; 0 sorry, 0 native_decide, standard axioms only)."
+      "summary": "8 arXiv-ready 2027 preprints and 12 Lean 4.33.1 modules (211 public proven declarations: 156 theorems + 55 helper lemmas; 0 sorry, 0 native_decide, standard axioms only)."
     },
     {
       "slug": "solved-conjectures",
@@ -467,6 +468,76 @@
       "walkthrough_url": "https://beaconlightresearch.org/blog/higher-dimensional-crystals-and-marbles.html",
       "walkthrough_title": "Packing Marbles on 11D Spheres & Chopping the 120-Vertex 600-Cell",
       "companion_repo": "https://github.com/BeaconLight-Research/quantum-mub10-ame84-and-borsuk4"
+    },
+    {
+      "slug": "2027-05-erdos-1085-lenz",
+      "collection": "2027-preprints",
+      "title": "Erdős Problem 1085: Lenz Orthogonal-Circle Lower Bounds in Lean 4.33.1",
+      "author": "Drew Garman",
+      "affiliation": "BeaconLight Research",
+      "contact": "dru@drewgarman.dev",
+      "year": 2027,
+      "domain": "Discrete Geometry & Extremal Combinatorics",
+      "arxiv_categories": [
+        "math.CO",
+        "math.MG"
+      ],
+      "msc2020": [
+        "52C10",
+        "05C35",
+        "68V20"
+      ],
+      "status": "unconditional",
+      "scope": "Unconditional Lean 4.33.1 + Mathlib formalization of Lenz's orthogonal-circle lower bounds for all d >= 4, the exact 8 | n inscribed-square lower bound in R^4, and the exact n = 8 16-cell unit-distance count 24.",
+      "exact_result": "Explicit Turán-sharp bound f_d(n) >= ((p-1)/(2p)) n^2 - p/8 (p = floor(d/2)) matching FormalConjectures/ErdosProblems/1085.lean (erdos_1085.variants.lower_d4_lenz); exact 8 | n lower bound f_4(n) >= n^2/4 + n in R^4 via rotated inscribed unit squares; exact 16-cell count unitDistNum(sqConfig 1) = 24 giving f_4(8) >= 24.",
+      "prior_benchmark": "Lenz (1955); Erdős (1960); google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1085.lean).",
+      "has_pdf": false,
+      "has_tex": false,
+      "lean_modules": [
+        {
+          "module": "Erdos1085Lenz",
+          "file_path": "2027-05-erdos-1085-lenz/Erdos1085Lenz.lean",
+          "theorem_count": 8,
+          "requires_mathlib": true,
+          "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean"
+        }
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-05-erdos-1085-lenz"
+    },
+    {
+      "slug": "2027-05-erdos-503-isosceles",
+      "collection": "2027-preprints",
+      "title": "Erdős Problem 503: Isosceles Sets in Euclidean Space in Lean 4.33.1",
+      "author": "Drew Garman",
+      "affiliation": "BeaconLight Research",
+      "contact": "dru@drewgarman.dev",
+      "year": 2027,
+      "domain": "Discrete Geometry & Spherical Codes",
+      "arxiv_categories": [
+        "math.MG",
+        "math.CO"
+      ],
+      "msc2020": [
+        "52C10",
+        "52C17",
+        "68V20"
+      ],
+      "status": "unconditional",
+      "scope": "Unconditional Lean 4.33.1 + Mathlib formalization of uniform boundedness for isosceles sets in R^n, general lower bounds C(n+1,2) and C(n+1,2)+1, and exact sharp lower bounds iso(6) >= 28 and iso(8) >= 45 matching Blokhuis's upper bound C(n+2,2).",
+      "exact_result": "Uniform finiteness bound isosceles_ncard_le / isosceles_bddAbove; general lower bounds C(n+1,2) (matching FormalConjectures/ErdosProblems/503.lean erdos_503.variants.lower_bound) and C(n+1,2)+1 (simplex edge midpoints + centroid); exact sharp R^6 lower bound 28 <= iso(6) (Schläfli 2_{21} + circumcenter) and exact sharp R^8 lower bound 45 <= iso(8) (Lisoněk purely rational 45-point set in Q^9).",
+      "prior_benchmark": "Blokhuis (1984) upper bound C(n+2,2); Lisoněk (1997); google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/503.lean).",
+      "has_pdf": false,
+      "has_tex": false,
+      "lean_modules": [
+        {
+          "module": "Erdos503Isosceles",
+          "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+          "theorem_count": 58,
+          "requires_mathlib": true,
+          "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean"
+        }
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-05-erdos-503-isosceles"
     },
     {
       "slug": "2027-05-klein-e2046-lean4",
@@ -1663,6 +1734,44 @@
         "Quot.sound"
       ],
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukPolytopesRound6.lean"
+    },
+    {
+      "module": "Erdos1085Lenz",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085Lenz.lean",
+      "loc": 803,
+      "theorem_count": 8,
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "admit_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean"
+    },
+    {
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "loc": 1219,
+      "theorem_count": 58,
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "admit_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean"
     },
     {
       "module": "KleinE2046Skeleton",
@@ -4561,6 +4670,1392 @@
         "Quot.sound"
       ],
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukPolytopesRound6.lean#L313"
+    },
+    {
+      "name": "erdos_1085_lower_d4_lenz_explicit",
+      "qualified_name": "Erdos1085.erdos_1085_lower_d4_lenz_explicit",
+      "kind": "theorem",
+      "module": "Erdos1085Lenz",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085Lenz.lean",
+      "line": 336,
+      "signature": "theorem erdos_1085_lower_d4_lenz_explicit {d : ℕ} (hd : 4 ≤ d) (n : ℕ) : ↑(d / 2 - 1) / (2 * ↑(d / 2)) * (n : ℝ) ^ 2 - ↑(d / 2) / 8 ≤ f d n",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean#L336"
+    },
+    {
+      "name": "erdos_1085.variants.lower_d4_lenz",
+      "qualified_name": "Erdos1085.erdos_1085.variants.lower_d4_lenz",
+      "kind": "theorem",
+      "module": "Erdos1085Lenz",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085Lenz.lean",
+      "line": 418,
+      "signature": "theorem erdos_1085.variants.lower_d4_lenz {d : ℕ} (hd : 4 ≤ d) : ∃ C : ℝ, ∀ n : ℕ, ↑(d / 2 - 1) / (2 * ↑(d / 2)) * n ^ 2 - C ≤ f d n",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean#L418"
+    },
+    {
+      "name": "card_sqConfig",
+      "qualified_name": "Erdos1085.card_sqConfig",
+      "kind": "lemma",
+      "module": "Erdos1085Lenz",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085Lenz.lean",
+      "line": 582,
+      "signature": "lemma card_sqConfig (m : ℕ) : (sqConfig m).card = 8 * m",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean#L582"
+    },
+    {
+      "name": "unitDistNum_sqConfig_ge",
+      "qualified_name": "Erdos1085.unitDistNum_sqConfig_ge",
+      "kind": "theorem",
+      "module": "Erdos1085Lenz",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085Lenz.lean",
+      "line": 588,
+      "signature": "theorem unitDistNum_sqConfig_ge (m : ℕ) : 16 * m ^ 2 + 8 * m ≤ unitDistNum (sqConfig m)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean#L588"
+    },
+    {
+      "name": "erdos_1085_d4_eight_div",
+      "qualified_name": "Erdos1085.erdos_1085_d4_eight_div",
+      "kind": "theorem",
+      "module": "Erdos1085Lenz",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085Lenz.lean",
+      "line": 670,
+      "signature": "theorem erdos_1085_d4_eight_div (n : ℕ) (h8 : 8 ∣ n) : n ^ 2 / 4 + n ≤ f 4 n",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean#L670"
+    },
+    {
+      "name": "erdos_1085_d4_eight_div_real",
+      "qualified_name": "Erdos1085.erdos_1085_d4_eight_div_real",
+      "kind": "theorem",
+      "module": "Erdos1085Lenz",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085Lenz.lean",
+      "line": 680,
+      "signature": "theorem erdos_1085_d4_eight_div_real (n : ℕ) (h8 : 8 ∣ n) : (n : ℝ) ^ 2 / 4 + (n : ℝ) ≤ f 4 n",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean#L680"
+    },
+    {
+      "name": "unitDistNum_16cell_exact",
+      "qualified_name": "Erdos1085.unitDistNum_16cell_exact",
+      "kind": "theorem",
+      "module": "Erdos1085Lenz",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085Lenz.lean",
+      "line": 690,
+      "signature": "theorem unitDistNum_16cell_exact : unitDistNum (sqConfig 1) = 24",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean#L690"
+    },
+    {
+      "name": "erdos_1085_d4_16cell",
+      "qualified_name": "Erdos1085.erdos_1085_d4_16cell",
+      "kind": "theorem",
+      "module": "Erdos1085Lenz",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085Lenz.lean",
+      "line": 792,
+      "signature": "theorem erdos_1085_d4_16cell : 24 ≤ f 4 8",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean#L792"
+    },
+    {
+      "name": "dist_eq_of_dist_sq_eq",
+      "qualified_name": "Erdos503.dist_eq_of_dist_sq_eq",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 47,
+      "signature": "lemma dist_eq_of_dist_sq_eq {α : Type*} [PseudoMetricSpace α] {x y u v : α} (h : dist x y ^ 2 = dist u v ^ 2) : dist x y = dist u v",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L47"
+    },
+    {
+      "name": "triplewise_isIsosceles_of_two_dist_sq",
+      "qualified_name": "Erdos503.triplewise_isIsosceles_of_two_dist_sq",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 55,
+      "signature": "lemma triplewise_isIsosceles_of_two_dist_sq {α : Type*} [PseudoMetricSpace α] {A : Set α} {d₁ d₂ : ℝ} (h : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → dist x y ^ 2 = d₁ ∨ dist x y ^ 2 = d₂) : Erdos503.Set.Triplewise A (IsIsosceles · · ·)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L55"
+    },
+    {
+      "name": "triplewise_isIsosceles_insert_center",
+      "qualified_name": "Erdos503.triplewise_isIsosceles_insert_center",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 76,
+      "signature": "lemma triplewise_isIsosceles_insert_center {α : Type*} [PseudoMetricSpace α] {A : Set α} {c : α} {r : ℝ} (hA : Erdos503.Set.Triplewise A (IsIsosceles · · ·)) (hc : ∀ x ∈ A, dist x c ^ 2 = r) : Erdos503.Set.Triplewise (insert c A) (IsIsosceles · · ·)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L76"
+    },
+    {
+      "name": "euclidean_dist_sq",
+      "qualified_name": "Erdos503.euclidean_dist_sq",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 105,
+      "signature": "lemma euclidean_dist_sq {m : ℕ} (x y : ℝ^m) : dist x y ^ 2 = ∑ k : Fin m, (x k - y k) ^ 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L105"
+    },
+    {
+      "name": "exists_isometric_embedding_of_orthogonal_hyperplane",
+      "qualified_name": "Erdos503.exists_isometric_embedding_of_orthogonal_hyperplane",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 114,
+      "signature": "lemma exists_isometric_embedding_of_orthogonal_hyperplane (n : ℕ) (w : ℝ^(n + 1)) (hw : w ≠ 0) : ∃ f : ℝ^(n + 1) → ℝ^n, ∀ x y : ℝ^(n + 1), inner ℝ w x = inner ℝ w y → dist (f x) (f y) = dist x y",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L114"
+    },
+    {
+      "name": "exists_isosceles_of_hyperplane_finset",
+      "qualified_name": "Erdos503.exists_isosceles_of_hyperplane_finset",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 142,
+      "signature": "lemma exists_isosceles_of_hyperplane_finset {n : ℕ} {w : ℝ^(n + 1)} (hw : w ≠ 0) {c : ℝ} (S : Finset (ℝ^(n + 1))) (hS_ne : S.Nonempty) (hS_hyp : ∀ x ∈ S, inner ℝ w x = c) (hS_iso : Erdos503.Set.Triplewise (S : Set (ℝ^(n + 1))) (IsIsosceles · · ·)) : ∃ A : Set (ℝ^n), Erdos503.Set.IsIsosceles A ∧ A.ncard = S.card",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L142"
+    },
+    {
+      "name": "inner_sub_eq_zero_of_dist_eq",
+      "qualified_name": "Erdos503.inner_sub_eq_zero_of_dist_eq",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 176,
+      "signature": "lemma inner_sub_eq_zero_of_dist_eq {m : ℕ} {y₁ y₂ b b₀ : ℝ^m} (hb : dist y₁ b = dist y₂ b) (hb₀ : dist y₁ b₀ = dist y₂ b₀) : inner ℝ (y₁ - y₂) (b - b₀) = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L176"
+    },
+    {
+      "name": "inner_sub_eq_zero_of_equidist",
+      "qualified_name": "Erdos503.inner_sub_eq_zero_of_equidist",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 188,
+      "signature": "lemma inner_sub_eq_zero_of_equidist {m : ℕ} {y₁ y₂ b b₀ : ℝ^m} (h1 : dist y₁ b = dist y₁ b₀) (h2 : dist y₂ b = dist y₂ b₀) : inner ℝ (y₁ - y₂) (b - b₀) = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L188"
+    },
+    {
+      "name": "collinear_equidist_not_three_distinct",
+      "qualified_name": "Erdos503.collinear_equidist_not_three_distinct",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 200,
+      "signature": "lemma collinear_equidist_not_three_distinct {m : ℕ} {y₁ y₂ y₃ b : ℝ^m} {c : ℝ} (hc : y₃ - y₁ = c • (y₂ - y₁)) (h12 : dist y₁ b = dist y₂ b) (h13 : dist y₁ b = dist y₃ b) : y₁ = y₂ ∨ y₂ = y₃ ∨ y₁ = y₃",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L200"
+    },
+    {
+      "name": "ncard_le_two_mul_of_fiber_le_two",
+      "qualified_name": "Erdos503.ncard_le_two_mul_of_fiber_le_two",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 232,
+      "signature": "lemma ncard_le_two_mul_of_fiber_le_two {α β : Type*} [Fintype β] {A : Set α} (φ : α → β) (hfib : ∀ y₁ ∈ A, ∀ y₂ ∈ A, ∀ y₃ ∈ A, φ y₁ = φ y₂ → φ y₁ = φ y₃ → y₁ = y₂ ∨ y₂ = y₃ ∨ y₁ = y₃) : A.ncard ≤ 2 * Fintype.card β",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L232"
+    },
+    {
+      "name": "isosceles_ncard_le",
+      "qualified_name": "Erdos503.isosceles_ncard_le",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 302,
+      "signature": "theorem isosceles_ncard_le (n : ℕ) (A : Set (ℝ^n)) (hA : Erdos503.Set.IsIsosceles A) : A.ncard ≤ 2 * ((n + 1) ^ 2 + 1) ^ (n + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L302"
+    },
+    {
+      "name": "isosceles_bddAbove",
+      "qualified_name": "Erdos503.isosceles_bddAbove",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 529,
+      "signature": "theorem isosceles_bddAbove (n : ℕ) : BddAbove {(A.ncard) | (A : Set (ℝ^n)) (_hA : Erdos503.Set.IsIsosceles A)}",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L529"
+    },
+    {
+      "name": "pairVec_apply",
+      "qualified_name": "Erdos503.pairVec_apply",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 541,
+      "signature": "lemma pairVec_apply {m : ℕ} (s : Finset (Fin m)) (k : Fin m) : pairVec s k = if k ∈ s then 1 else 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L541"
+    },
+    {
+      "name": "pairVec_injective",
+      "qualified_name": "Erdos503.pairVec_injective",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 544,
+      "signature": "lemma pairVec_injective {m : ℕ} : Function.Injective (@pairVec m)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L544"
+    },
+    {
+      "name": "pairVec_sum",
+      "qualified_name": "Erdos503.pairVec_sum",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 551,
+      "signature": "lemma pairVec_sum {m : ℕ} {s : Finset (Fin m)} (hs : s.card = 2) : ∑ k : Fin m, pairVec s k = 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L551"
+    },
+    {
+      "name": "pairVec_dist_sq",
+      "qualified_name": "Erdos503.pairVec_dist_sq",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 556,
+      "signature": "lemma pairVec_dist_sq {m : ℕ} {s t : Finset (Fin m)} (hs : s.card = 2) (ht : t.card = 2) (hne : s ≠ t) : dist (pairVec s) (pairVec t) ^ 2 = 2 ∨ dist (pairVec s) (pairVec t) ^ 2 = 4",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L556"
+    },
+    {
+      "name": "onesVec_ne_zero",
+      "qualified_name": "Erdos503.onesVec_ne_zero",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 587,
+      "signature": "lemma onesVec_ne_zero (n : ℕ) : onesVec (n + 1) ≠ 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L587"
+    },
+    {
+      "name": "inner_onesVec",
+      "qualified_name": "Erdos503.inner_onesVec",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 592,
+      "signature": "lemma inner_onesVec {m : ℕ} (x : ℝ^m) : inner ℝ (onesVec m) x = ∑ k : Fin m, x k",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L592"
+    },
+    {
+      "name": "centroidVec_sum",
+      "qualified_name": "Erdos503.centroidVec_sum",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 601,
+      "signature": "lemma centroidVec_sum (n : ℕ) : ∑ k : Fin (n + 1), centroidVec n k = 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L601"
+    },
+    {
+      "name": "dist_sq_pairVec_centroid",
+      "qualified_name": "Erdos503.dist_sq_pairVec_centroid",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 607,
+      "signature": "lemma dist_sq_pairVec_centroid (n : ℕ) {s : Finset (Fin (n + 1))} (hs : s.card = 2) : dist (pairVec s) (centroidVec n) ^ 2 = 2 - 4 / (n + 1 : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L607"
+    },
+    {
+      "name": "simplex_midpoints_isosceles",
+      "qualified_name": "Erdos503.simplex_midpoints_isosceles",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 626,
+      "signature": "theorem simplex_midpoints_isosceles (n : ℕ) (hn : 1 ≤ n) : ∃ A : Set (ℝ^n), Erdos503.Set.IsIsosceles A ∧ A.ncard = (n + 1).choose 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L626"
+    },
+    {
+      "name": "simplex_midpoints_plus_centroid_isosceles",
+      "qualified_name": "Erdos503.simplex_midpoints_plus_centroid_isosceles",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 655,
+      "signature": "theorem simplex_midpoints_plus_centroid_isosceles (n : ℕ) : ∃ A : Set (ℝ^n), Erdos503.Set.IsIsosceles A ∧ A.ncard = (n + 1).choose 2 + 1",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L655"
+    },
+    {
+      "name": "erdos_503.variants.lower_bound_plus_one",
+      "qualified_name": "Erdos503.erdos_503.variants.lower_bound_plus_one",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 724,
+      "signature": "theorem erdos_503.variants.lower_bound_plus_one (n : ℕ) : (n + 1).choose 2 + 1 ≤ sSup {(A.ncard) | (A : Set (ℝ^n)) (_hA : Erdos503.Set.IsIsosceles A)}",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L724"
+    },
+    {
+      "name": "erdos_503.variants.lower_bound",
+      "qualified_name": "Erdos503.erdos_503.variants.lower_bound",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 732,
+      "signature": "theorem erdos_503.variants.lower_bound (n : ℕ) : (n + 1).choose 2 ≤ sSup {(A.ncard) | (A : Set (ℝ^n)) (_hA : Erdos503.Set.IsIsosceles A)}",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L732"
+    },
+    {
+      "name": "lisonekB_apply",
+      "qualified_name": "Erdos503.lisonekB_apply",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 743,
+      "signature": "lemma lisonekB_apply (m k : Fin 9) : lisonekB m k = if k = m then -2 / 3 else 1 / 3",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L743"
+    },
+    {
+      "name": "lisonekB_injective",
+      "qualified_name": "Erdos503.lisonekB_injective",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 746,
+      "signature": "lemma lisonekB_injective : Function.Injective lisonekB",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L746"
+    },
+    {
+      "name": "lisonekB_sum",
+      "qualified_name": "Erdos503.lisonekB_sum",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 755,
+      "signature": "lemma lisonekB_sum (m : Fin 9) : ∑ k : Fin 9, lisonekB m k = 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L755"
+    },
+    {
+      "name": "lisonekB_dist_sq",
+      "qualified_name": "Erdos503.lisonekB_dist_sq",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 766,
+      "signature": "lemma lisonekB_dist_sq (m₁ m₂ : Fin 9) (hne : m₁ ≠ m₂) : dist (lisonekB m₁) (lisonekB m₂) ^ 2 = 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L766"
+    },
+    {
+      "name": "lisonekAB_dist_sq",
+      "qualified_name": "Erdos503.lisonekAB_dist_sq",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 782,
+      "signature": "lemma lisonekAB_dist_sq {s : Finset (Fin 9)} (hs : s.card = 2) (m : Fin 9) : dist (pairVec s) (lisonekB m) ^ 2 = 2 ∨ dist (pairVec s) (lisonekB m) ^ 2 = 4",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L782"
+    },
+    {
+      "name": "lisonek45_disjoint",
+      "qualified_name": "Erdos503.lisonek45_disjoint",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 820,
+      "signature": "lemma lisonek45_disjoint : Disjoint (((Finset.univ : Finset (Fin 9)).powersetCard 2).image pairVec) ((Finset.univ : Finset (Fin 9)).image lisonekB)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L820"
+    },
+    {
+      "name": "lisonek45_card",
+      "qualified_name": "Erdos503.lisonek45_card",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 833,
+      "signature": "theorem lisonek45_card : lisonek45.card = 45",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L833"
+    },
+    {
+      "name": "lisonek45_two_dist_sq",
+      "qualified_name": "Erdos503.lisonek45_two_dist_sq",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 841,
+      "signature": "theorem lisonek45_two_dist_sq : ∀ x ∈ lisonek45, ∀ y ∈ lisonek45, x ≠ y → dist x y ^ 2 = 2 ∨ dist x y ^ 2 = 4",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L841"
+    },
+    {
+      "name": "exists_isosceles_R8_45",
+      "qualified_name": "Erdos503.exists_isosceles_R8_45",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 863,
+      "signature": "theorem exists_isosceles_R8_45 : ∃ A : Set (ℝ^8), Erdos503.Set.IsIsosceles A ∧ A.ncard = 45",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L863"
+    },
+    {
+      "name": "erdos_503.variants.R8_lower",
+      "qualified_name": "Erdos503.erdos_503.variants.R8_lower",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 882,
+      "signature": "theorem erdos_503.variants.R8_lower : 45 ≤ sSup {(A.ncard) | (A : Set (ℝ^8)) (_hA : Erdos503.Set.IsIsosceles A)}",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L882"
+    },
+    {
+      "name": "schlafliNormal_ne_zero",
+      "qualified_name": "Erdos503.schlafliNormal_ne_zero",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 893,
+      "signature": "lemma schlafliNormal_ne_zero : schlafliNormal ≠ 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L893"
+    },
+    {
+      "name": "inner_schlafliNormal",
+      "qualified_name": "Erdos503.inner_schlafliNormal",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 898,
+      "signature": "lemma inner_schlafliNormal (x : ℝ^7) : inner ℝ schlafliNormal x = ∑ k : Fin 6, x k.castSucc",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L898"
+    },
+    {
+      "name": "schlafliU_castSucc",
+      "qualified_name": "Erdos503.schlafliU_castSucc",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 920,
+      "signature": "lemma schlafliU_castSucc (s : Finset (Fin 6)) (k : Fin 6) : schlafliU s k.castSucc = if k ∈ s then 1 else 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L920"
+    },
+    {
+      "name": "schlafliU_last",
+      "qualified_name": "Erdos503.schlafliU_last",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 924,
+      "signature": "lemma schlafliU_last (s : Finset (Fin 6)) : schlafliU s (Fin.last 6) = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L924"
+    },
+    {
+      "name": "schlafliV_castSucc",
+      "qualified_name": "Erdos503.schlafliV_castSucc",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 927,
+      "signature": "lemma schlafliV_castSucc (σ : Bool) (m k : Fin 6) : schlafliV σ m k.castSucc = if k = m then -1 / 2 else 1 / 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L927"
+    },
+    {
+      "name": "schlafliV_last",
+      "qualified_name": "Erdos503.schlafliV_last",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 931,
+      "signature": "lemma schlafliV_last (σ : Bool) (m : Fin 6) : schlafliV σ m (Fin.last 6) = if σ then Real.sqrt 2 / 2 else -(Real.sqrt 2 / 2)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L931"
+    },
+    {
+      "name": "schlafliCenter_castSucc",
+      "qualified_name": "Erdos503.schlafliCenter_castSucc",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 935,
+      "signature": "lemma schlafliCenter_castSucc (k : Fin 6) : schlafliCenter k.castSucc = 1 / 3",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L935"
+    },
+    {
+      "name": "schlafliCenter_last",
+      "qualified_name": "Erdos503.schlafliCenter_last",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 938,
+      "signature": "lemma schlafliCenter_last : schlafliCenter (Fin.last 6) = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L938"
+    },
+    {
+      "name": "schlafliU_injective",
+      "qualified_name": "Erdos503.schlafliU_injective",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 941,
+      "signature": "lemma schlafliU_injective : Function.Injective schlafliU",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L941"
+    },
+    {
+      "name": "schlafliV_injective",
+      "qualified_name": "Erdos503.schlafliV_injective",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 949,
+      "signature": "lemma schlafliV_injective : Function.Injective (fun p : Bool × Fin 6 => schlafliV p.1 p.2)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L949"
+    },
+    {
+      "name": "schlafliU_hyp",
+      "qualified_name": "Erdos503.schlafliU_hyp",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 969,
+      "signature": "lemma schlafliU_hyp {s : Finset (Fin 6)} (hs : s.card = 2) : inner ℝ schlafliNormal (schlafliU s) = 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L969"
+    },
+    {
+      "name": "schlafliV_hyp",
+      "qualified_name": "Erdos503.schlafliV_hyp",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 975,
+      "signature": "lemma schlafliV_hyp (σ : Bool) (m : Fin 6) : inner ℝ schlafliNormal (schlafliV σ m) = 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L975"
+    },
+    {
+      "name": "schlafliCenter_hyp",
+      "qualified_name": "Erdos503.schlafliCenter_hyp",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 985,
+      "signature": "lemma schlafliCenter_hyp : inner ℝ schlafliNormal schlafliCenter = 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L985"
+    },
+    {
+      "name": "schlafliUU_dist_sq",
+      "qualified_name": "Erdos503.schlafliUU_dist_sq",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 990,
+      "signature": "lemma schlafliUU_dist_sq {s t : Finset (Fin 6)} (hs : s.card = 2) (ht : t.card = 2) (hne : s ≠ t) : dist (schlafliU s) (schlafliU t) ^ 2 = 2 ∨ dist (schlafliU s) (schlafliU t) ^ 2 = 4",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L990"
+    },
+    {
+      "name": "schlafliVV_dist_sq",
+      "qualified_name": "Erdos503.schlafliVV_dist_sq",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 1018,
+      "signature": "lemma schlafliVV_dist_sq (σ₁ σ₂ : Bool) (m₁ m₂ : Fin 6) (hne : (σ₁, m₁) ≠ (σ₂, m₂)) : dist (schlafliV σ₁ m₁) (schlafliV σ₂ m₂) ^ 2 = 2 ∨ dist (schlafliV σ₁ m₁) (schlafliV σ₂ m₂) ^ 2 = 4",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L1018"
+    },
+    {
+      "name": "schlafliUV_dist_sq",
+      "qualified_name": "Erdos503.schlafliUV_dist_sq",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 1052,
+      "signature": "lemma schlafliUV_dist_sq (s : Finset (Fin 6)) (σ : Bool) (m : Fin 6) : dist (schlafliU s) (schlafliV σ m) ^ 2 = 2 ∨ dist (schlafliU s) (schlafliV σ m) ^ 2 = 4",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L1052"
+    },
+    {
+      "name": "schlafliU_center_dist_sq",
+      "qualified_name": "Erdos503.schlafliU_center_dist_sq",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 1085,
+      "signature": "lemma schlafliU_center_dist_sq {s : Finset (Fin 6)} (hs : s.card = 2) : dist (schlafliU s) schlafliCenter ^ 2 = 4 / 3",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L1085"
+    },
+    {
+      "name": "schlafliV_center_dist_sq",
+      "qualified_name": "Erdos503.schlafliV_center_dist_sq",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 1099,
+      "signature": "lemma schlafliV_center_dist_sq (σ : Bool) (m : Fin 6) : dist (schlafliV σ m) schlafliCenter ^ 2 = 4 / 3",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L1099"
+    },
+    {
+      "name": "schlafli27_disjoint",
+      "qualified_name": "Erdos503.schlafli27_disjoint",
+      "kind": "lemma",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 1122,
+      "signature": "lemma schlafli27_disjoint : Disjoint (((Finset.univ : Finset (Fin 6)).powersetCard 2).image schlafliU) ((Finset.univ : Finset (Bool × Fin 6)).image (fun p => schlafliV p.1 p.2))",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L1122"
+    },
+    {
+      "name": "schlafli27_card",
+      "qualified_name": "Erdos503.schlafli27_card",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 1137,
+      "signature": "theorem schlafli27_card : schlafli27.card = 27",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L1137"
+    },
+    {
+      "name": "schlafli27_two_dist_sq",
+      "qualified_name": "Erdos503.schlafli27_two_dist_sq",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 1146,
+      "signature": "theorem schlafli27_two_dist_sq : ∀ x ∈ schlafli27, ∀ y ∈ schlafli27, x ≠ y → dist x y ^ 2 = 2 ∨ dist x y ^ 2 = 4",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L1146"
+    },
+    {
+      "name": "schlafli27_spherical",
+      "qualified_name": "Erdos503.schlafli27_spherical",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 1168,
+      "signature": "theorem schlafli27_spherical : ∀ x ∈ schlafli27, dist x schlafliCenter ^ 2 = 4 / 3",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L1168"
+    },
+    {
+      "name": "exists_isosceles_R6_28",
+      "qualified_name": "Erdos503.exists_isosceles_R6_28",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 1180,
+      "signature": "theorem exists_isosceles_R6_28 : ∃ A : Set (ℝ^6), Erdos503.Set.IsIsosceles A ∧ A.ncard = 28",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L1180"
+    },
+    {
+      "name": "erdos_503.variants.R6_lower",
+      "qualified_name": "Erdos503.erdos_503.variants.R6_lower",
+      "kind": "theorem",
+      "module": "Erdos503Isosceles",
+      "preprint_slug": "2027-05-erdos-503-isosceles",
+      "file_path": "2027-05-erdos-503-isosceles/Erdos503Isosceles.lean",
+      "line": 1213,
+      "signature": "theorem erdos_503.variants.R6_lower : 28 ≤ sSup {(A.ncard) | (A : Set (ℝ^6)) (_hA : Erdos503.Set.IsIsosceles A)}",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-503-isosceles/Erdos503Isosceles.lean#L1213"
     },
     {
       "name": "factorization",

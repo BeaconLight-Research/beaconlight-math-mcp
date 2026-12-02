@@ -191,6 +191,28 @@ const PREPRINT_METADATA = {
       "Pastrana-Villaflor (2026) character table (remaining denominator 2046).",
     year: 2027,
   },
+  "2027-05-erdos-1085-lenz": {
+    domain: "Discrete Geometry & Extremal Combinatorics",
+    status: "unconditional",
+    scope:
+      "Unconditional Lean 4.33.1 + Mathlib formalization of Lenz's orthogonal-circle lower bounds for all d >= 4, the exact 8 | n inscribed-square lower bound in R^4, and the exact n = 8 16-cell unit-distance count 24.",
+    exact_result:
+      "Explicit Turán-sharp bound f_d(n) >= ((p-1)/(2p)) n^2 - p/8 (p = floor(d/2)) matching FormalConjectures/ErdosProblems/1085.lean (erdos_1085.variants.lower_d4_lenz); exact 8 | n lower bound f_4(n) >= n^2/4 + n in R^4 via rotated inscribed unit squares; exact 16-cell count unitDistNum(sqConfig 1) = 24 giving f_4(8) >= 24.",
+    prior_benchmark:
+      "Lenz (1955); Erdős (1960); google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1085.lean).",
+    year: 2027,
+  },
+  "2027-05-erdos-503-isosceles": {
+    domain: "Discrete Geometry & Spherical Codes",
+    status: "unconditional",
+    scope:
+      "Unconditional Lean 4.33.1 + Mathlib formalization of uniform boundedness for isosceles sets in R^n, general lower bounds C(n+1,2) and C(n+1,2)+1, and exact sharp lower bounds iso(6) >= 28 and iso(8) >= 45 matching Blokhuis's upper bound C(n+2,2).",
+    exact_result:
+      "Uniform finiteness bound isosceles_ncard_le / isosceles_bddAbove; general lower bounds C(n+1,2) (matching FormalConjectures/ErdosProblems/503.lean erdos_503.variants.lower_bound) and C(n+1,2)+1 (simplex edge midpoints + centroid); exact sharp R^6 lower bound 28 <= iso(6) (Schläfli 2_{21} + circumcenter) and exact sharp R^8 lower bound 45 <= iso(8) (Lisoněk purely rational 45-point set in Q^9).",
+    prior_benchmark:
+      "Blokhuis (1984) upper bound C(n+2,2); Lisoněk (1997); google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/503.lean).",
+    year: 2027,
+  },
 };
 
 const CORE_LEAN_MODULES = new Set([
@@ -608,9 +630,9 @@ const PUBLIC_REPOSITORIES = [
   {
     slug: "beaconlight-lean4-preprints-2027",
     url: PREPRINTS_REPO_URL,
-    msc2020: ["83C57", "05C35", "14C30", "05C50", "52C17", "68V20"],
+    msc2020: ["83C57", "05C35", "14C30", "05C50", "52C10", "52C17", "68V20"],
     summary:
-      "8 arXiv-ready 2027 preprints and 10 Lean 4.33.1 modules (145 public proven declarations: 134 theorems + 11 helper lemmas; 0 sorry, 0 native_decide, standard axioms only).",
+      "8 arXiv-ready 2027 preprints and 12 Lean 4.33.1 modules (211 public proven declarations: 156 theorems + 55 helper lemmas; 0 sorry, 0 native_decide, standard axioms only).",
   },
   {
     slug: "solved-conjectures",

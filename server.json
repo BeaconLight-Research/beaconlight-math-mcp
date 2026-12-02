@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BeaconLight-Research/beaconlight-math-mcp",
   "title": "BeaconLight Research Mathematical Corpus MCP",
-  "description": "Read-only MCP server indexing BeaconLight Research's open-access 2027 arXiv preprints, 145 Lean 4.33.1 theorems/lemmas across 10 modules (0 sorry, standard axioms), solved conjectures, and verified disproofs.",
+  "description": "Read-only MCP server indexing BeaconLight Research's open-access 2027 arXiv preprints, 211 Lean 4.33.1 theorems/lemmas across 12 modules (0 sorry, standard axioms), solved conjectures, and verified disproofs.",
   "version": "0.1.0",
   "websiteUrl": "https://github.com/BeaconLight-Research/beaconlight-math-mcp",
   "repository": {
