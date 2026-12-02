@@ -195,8 +195,8 @@ export const CORPUS: CorpusIndex = {
         "05C30"
       ],
       "status": "partial_unconditional",
-      "scope": "Unconditional universal bound beta(G) <= 2449/100000 = 0.02449 and exact 1/50 for weighted A_3 blow-ups and two-pentagon mixtures; general conjectured sharp constant 1/50 remains open.",
-      "exact_result": "Universal bound beta(G) <= 2449/100000 = 0.02449 for Erdős Problem #128 (sparse halves in triangle-free graphs); exact 1/50 for weighted Andrásfai A_3 blow-ups and two-pentagon mixtures.",
+      "scope": "Unconditional universal bound beta(G) <= 2449/100000 = 0.02449 (both branches), exact 1/50 for weighted A_3 blow-ups and two-pentagon mixtures, and 3-colored N=5 dense-branch zero-float exact rational Cholesky certificates (123/5000 = 0.024600 unbinned; 20/20 dense boxes below 2449/100000 with 7/7 refined corner sub-boxes certified <= 76/3125 = 0.024320); 76/3125 is specific to the dense branch and the general conjectured sharp constant 1/50 remains open.",
+      "exact_result": "Universal bound beta(G) <= 2449/100000 = 0.02449 for Erdős Problem #128 (sparse halves in triangle-free graphs); exact 1/50 for weighted Andrásfai A_3 blow-ups and two-pentagon mixtures; 3-colored N=5 dense-branch flag-algebra zero-float exact rational Cholesky certificates across 20/20 dense boxes beating 2449/100000 with 7/7 refined critical corner sub-boxes certified <= 76/3125 = 0.024320 (unbinned dense branch: 123/5000 = 0.024600).",
       "prior_benchmark": "Balogh-Clemen-Lidický (2022) beta(G) <= 0.024842 (flag algebras); Erdős-Faudree-Pach-Spencer (1988) 1/25.",
       "has_pdf": true,
       "has_tex": true,
@@ -385,8 +385,8 @@ export const CORPUS: CorpusIndex = {
         "52B11"
       ],
       "status": "conditional",
-      "scope": "Conditional on R^2 >= r_0(d) for general diameter-1 sets; unconditional for the named finite polytope vertex sets (24-cell, 5-demicube, 2_21, 600-cell) and their distance-Laplacian spectra.",
-      "exact_result": "Rational (d+1)-ball covers for R^2 >= 123/320 (d=4), 51/125 (d=5), 17/40 (d=6); explicit ball covers for 5-demicube and 2_21; Distance-Laplacian Brouwer verification for 24-cell, 5-demicube, 2_21, and 600-cell.",
+      "scope": "Conditional on R^2 >= r_0(d) for general diameter-1 sets; unconditional for explicit ball covers of the 5-demicube and Schläfli 2_21 and exact Distance-Laplacian Brouwer spectra, all-rank slacks, and minimizer sets across the 4-polytope table (24-cell, 5-demicube, Schläfli 2_21, 600-cell) in the 9-page manuscript and 33 Lean 4.33.1 theorems (BorsukDistLap + BorsukPolytopesRound6).",
+      "exact_result": "Rational (d+1)-ball covers for R^2 >= 123/320 (d=4), 51/125 (d=5), 17/40 (d=6); explicit ball covers for 5-demicube (ratio 1/5) and Schläfli 2_21 (ratio 5/24); 9-page manuscript with exact Distance-Laplacian Brouwer 4-polytope table: 24-cell (N=24, W=468, unique least slack 244 at r=8), 5-demicube (N=16, W=160, unique least slack 75 at r=5), Schläfli 2_21 (N=27, W=486, tied least slack 282 at r in {7,8}), and 600-cell (N=120, W=20100, exact Z[√5] spectrum containing 366 ± 12√5, unique least slack 14343 - 12√5 at r=25).",
       "prior_benchmark": "Jung (1901); Chalmers (2003); Aalipour et al. (2016) Distance-Laplacian conjecture.",
       "has_pdf": true,
       "has_tex": true,
