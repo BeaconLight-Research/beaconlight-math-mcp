@@ -62,8 +62,8 @@ describe("beaconlight-math-mcp (InMemory MCP Transport)", () => {
     assert.ok(data1.count >= 1);
     assert.ok(data1.results.some((r: any) => r.slug === "2027-02-erdos-128"));
     assert.equal(data1.corpus_stats.preprints_2027_manuscripts, 8);
-    assert.equal(data1.corpus_stats.lean4_modules_2027, 9);
-    assert.equal(data1.corpus_stats.lean4_theorems_2027, 107);
+    assert.equal(data1.corpus_stats.lean4_modules_2027, 10);
+    assert.equal(data1.corpus_stats.lean4_theorems_2027, 145);
     assert.equal(data1.corpus_stats.zenodo_archived_papers, 42);
     assert.equal(data1.corpus_stats.visual_walkthroughs, 3);
     const erdos128 = data1.results.find((r: any) => r.slug === "2027-02-erdos-128");
@@ -153,14 +153,14 @@ describe("beaconlight-math-mcp (InMemory MCP Transport)", () => {
     }
   });
 
-  it("search_lean_theorems indexes all 107 public Lean 4.33.1 theorems with 0 sorry", async () => {
+  it("search_lean_theorems indexes all 145 public Lean 4.33.1 declarations across 10 modules with 0 sorry", async () => {
     const allRes = await client.callTool({
       name: "search_lean_theorems",
       arguments: { query: "" },
     });
     const allData = parseToolJson(allRes);
-    assert.equal(allData.total_indexed_theorems, 107);
-    assert.equal(allData.count, 107);
+    assert.equal(allData.total_indexed_theorems, 145);
+    assert.equal(allData.count, 145);
     assert.equal(allData.hygiene.sorry_count, 0);
     assert.equal(allData.hygiene.native_decide_count, 0);
     assert.equal(allData.hygiene.custom_axioms, 0);
@@ -178,6 +178,26 @@ describe("beaconlight-math-mcp (InMemory MCP Transport)", () => {
     assert.equal(modData.count, 6);
     assert.ok(
       modData.theorems.every((t: any) => t.file_path === "2027-02-erdos-128/Erdos128Witness.lean")
+    );
+
+    const gossetRes = await client.callTool({
+      name: "search_lean_theorems",
+      arguments: { query: "", module: "BorsukGossetE7E8" },
+    });
+    const gossetData = parseToolJson(gossetRes);
+    assert.equal(gossetData.count, 38);
+    assert.equal(
+      gossetData.theorems.filter((t: any) => t.kind === "theorem").length,
+      29
+    );
+    assert.equal(
+      gossetData.theorems.filter((t: any) => t.kind === "lemma").length,
+      9
+    );
+    assert.ok(
+      gossetData.theorems.every(
+        (t: any) => t.file_path === "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean"
+      )
     );
   });
 
@@ -239,7 +259,7 @@ describe("beaconlight-math-mcp (InMemory MCP Transport)", () => {
     );
     assert.equal(globalData.visual_walkthroughs.length, 3);
     assert.ok(globalData.commands.core_lean_zero_mathlib.length === 2);
-    assert.ok(globalData.commands.mathlib_modules.length === 7);
+    assert.ok(globalData.commands.mathlib_modules.length === 8);
 
     const targetedRes = await client.callTool({
       name: "get_verification_guide",
@@ -268,7 +288,8 @@ describe("beaconlight-math-mcp (Cloudflare Worker Streamable HTTP)", () => {
     assert.equal(healthResp.status, 200);
     const healthJson = (await healthResp.json()) as any;
     assert.equal(healthJson.status, "ok");
-    assert.equal(healthJson.stats.lean4_theorems_2027, 107);
+    assert.equal(healthJson.stats.lean4_modules_2027, 10);
+    assert.equal(healthJson.stats.lean4_theorems_2027, 145);
 
     const llmsResp = await worker.fetch(new Request("https://example.com/llms.txt"));
     assert.equal(llmsResp.status, 200);

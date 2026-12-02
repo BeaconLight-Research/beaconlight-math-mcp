@@ -311,7 +311,7 @@ export function createBeaconLightMcpServer(): McpServer {
     {
       title: "Search Lean 4.33.1 Formalized Theorems",
       description:
-        "Search all 107 public Lean 4.33.1 theorems across the 9 standalone formalization modules with exact file paths, line numbers, signatures, and 0-sorry / standard-axioms verification metadata.",
+        `Search all ${CORPUS.stats.lean4_theorems_2027} public Lean 4.33.1 theorems and lemmas across the ${CORPUS.stats.lean4_modules_2027} standalone formalization modules with exact file paths, line numbers, signatures, and 0-sorry / standard-axioms verification metadata.`,
       inputSchema: {
         query: z
           .string()

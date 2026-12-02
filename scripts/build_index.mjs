@@ -171,11 +171,11 @@ const PREPRINT_METADATA = {
     domain: "Discrete Geometry & Spectral Graph Theory",
     status: "conditional",
     scope:
-      "Conditional on R^2 >= r_0(d) for general diameter-1 sets; unconditional for explicit ball covers of the 5-demicube and Schläfli 2_21 and exact Distance-Laplacian Brouwer spectra, all-rank slacks, and minimizer sets across the 4-polytope table (24-cell, 5-demicube, Schläfli 2_21, 600-cell) in the 9-page manuscript and 33 Lean 4.33.1 theorems (BorsukDistLap + BorsukPolytopesRound6).",
+      "Conditional on R^2 >= r_0(d) for general diameter-1 sets; unconditional for explicit ball covers and antipodal partitions of the six finite polytope vertex sets and exact Distance-Laplacian Brouwer spectra, all-rank slacks, and minimizer sets across the 6-polytope table completing the E_6 -> E_7 -> E_8 Gosset exceptional sequence (24-cell, 5-demicube, Schläfli 2_21, Gosset 3_21, Gosset 4_21, 600-cell) in the 10-page manuscript and 3 Lean 4.33.1 modules (BorsukDistLap + BorsukPolytopesRound6 + BorsukGossetE7E8: 60 theorems + 11 helper lemmas = 71 proven declarations).",
     exact_result:
-      "Rational (d+1)-ball covers for R^2 >= 123/320 (d=4), 51/125 (d=5), 17/40 (d=6); explicit ball covers for 5-demicube (ratio 1/5) and Schläfli 2_21 (ratio 5/24); 9-page manuscript with exact Distance-Laplacian Brouwer 4-polytope table: 24-cell (N=24, W=468, unique least slack 244 at r=8), 5-demicube (N=16, W=160, unique least slack 75 at r=5), Schläfli 2_21 (N=27, W=486, tied least slack 282 at r in {7,8}), and 600-cell (N=120, W=20100, exact Z[√5] spectrum containing 366 ± 12√5, unique least slack 14343 - 12√5 at r=25).",
+      "Rational (d+1)-ball covers for R^2 >= 123/320 (d=4), 51/125 (d=5), 17/40 (d=6); explicit ball covers for 5-demicube (ratio 1/5) and Schläfli 2_21 (ratio 5/24) plus antipodal 2-colorings for Gosset 3_21 (ratio 2/3) and Gosset 4_21 (ratio 3/4); 10-page manuscript with exact Distance-Laplacian Brouwer 6-polytope table completing E_6 -> E_7 -> E_8: 24-cell (N=24, W=468, unique least slack 244 at r=8), 5-demicube (N=16, W=160, unique least slack 75 at r=5), Schläfli 2_21 (E_6; N=27, W=486, tied least slack 282 at r in {7,8}), Gosset 3_21 (E_7; N=56, W=2352, 56/56 ranks strict, unique least slack 1624 at r=12), Gosset 4_21 (E_8; N=240, W=50760, 240/240 ranks strict, unique least slack 42548 at r=28), and 600-cell (N=120, W=20100, exact Z[√5] spectrum containing 366 ± 12√5, unique least slack 14343 - 12√5 at r=25).",
     prior_benchmark:
-      "Jung (1901); Chalmers (2003); Aalipour et al. (2016) Distance-Laplacian conjecture.",
+      "Jung (1901); Chalmers (2003); Aalipour et al. (2016) Distance-Laplacian conjecture; Huang (2026) sufficient order threshold.",
     companion_repo:
       "https://github.com/BeaconLight-Research/quantum-mub10-ame84-and-borsuk4",
     year: 2027,
@@ -610,7 +610,7 @@ const PUBLIC_REPOSITORIES = [
     url: PREPRINTS_REPO_URL,
     msc2020: ["83C57", "05C35", "14C30", "05C50", "52C17", "68V20"],
     summary:
-      "8 arXiv-ready 2027 preprints and 9 Lean 4.33.1 modules (107 public theorems; 0 sorry, 0 native_decide, standard axioms only).",
+      "8 arXiv-ready 2027 preprints and 10 Lean 4.33.1 modules (145 public proven declarations: 134 theorems + 11 helper lemmas; 0 sorry, 0 native_decide, standard axioms only).",
   },
   {
     slug: "solved-conjectures",

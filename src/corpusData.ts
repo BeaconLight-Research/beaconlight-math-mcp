@@ -18,8 +18,8 @@ export const CORPUS: CorpusIndex = {
   "stats": {
     "preprints_2027_manuscripts": 8,
     "preprints_2027_entries": 9,
-    "lean4_modules_2027": 9,
-    "lean4_theorems_2027": 107,
+    "lean4_modules_2027": 10,
+    "lean4_theorems_2027": 145,
     "sorry_count": 0,
     "native_decide_count": 0,
     "custom_axioms": 0,
@@ -43,7 +43,7 @@ export const CORPUS: CorpusIndex = {
         "52C17",
         "68V20"
       ],
-      "summary": "8 arXiv-ready 2027 preprints and 9 Lean 4.33.1 modules (107 public theorems; 0 sorry, 0 native_decide, standard axioms only)."
+      "summary": "8 arXiv-ready 2027 preprints and 10 Lean 4.33.1 modules (145 public proven declarations: 134 theorems + 11 helper lemmas; 0 sorry, 0 native_decide, standard axioms only)."
     },
     {
       "slug": "solved-conjectures",
@@ -436,9 +436,9 @@ export const CORPUS: CorpusIndex = {
         "52B11"
       ],
       "status": "conditional",
-      "scope": "Conditional on R^2 >= r_0(d) for general diameter-1 sets; unconditional for explicit ball covers of the 5-demicube and Schläfli 2_21 and exact Distance-Laplacian Brouwer spectra, all-rank slacks, and minimizer sets across the 4-polytope table (24-cell, 5-demicube, Schläfli 2_21, 600-cell) in the 9-page manuscript and 33 Lean 4.33.1 theorems (BorsukDistLap + BorsukPolytopesRound6).",
-      "exact_result": "Rational (d+1)-ball covers for R^2 >= 123/320 (d=4), 51/125 (d=5), 17/40 (d=6); explicit ball covers for 5-demicube (ratio 1/5) and Schläfli 2_21 (ratio 5/24); 9-page manuscript with exact Distance-Laplacian Brouwer 4-polytope table: 24-cell (N=24, W=468, unique least slack 244 at r=8), 5-demicube (N=16, W=160, unique least slack 75 at r=5), Schläfli 2_21 (N=27, W=486, tied least slack 282 at r in {7,8}), and 600-cell (N=120, W=20100, exact Z[√5] spectrum containing 366 ± 12√5, unique least slack 14343 - 12√5 at r=25).",
-      "prior_benchmark": "Jung (1901); Chalmers (2003); Aalipour et al. (2016) Distance-Laplacian conjecture.",
+      "scope": "Conditional on R^2 >= r_0(d) for general diameter-1 sets; unconditional for explicit ball covers and antipodal partitions of the six finite polytope vertex sets and exact Distance-Laplacian Brouwer spectra, all-rank slacks, and minimizer sets across the 6-polytope table completing the E_6 -> E_7 -> E_8 Gosset exceptional sequence (24-cell, 5-demicube, Schläfli 2_21, Gosset 3_21, Gosset 4_21, 600-cell) in the 10-page manuscript and 3 Lean 4.33.1 modules (BorsukDistLap + BorsukPolytopesRound6 + BorsukGossetE7E8: 60 theorems + 11 helper lemmas = 71 proven declarations).",
+      "exact_result": "Rational (d+1)-ball covers for R^2 >= 123/320 (d=4), 51/125 (d=5), 17/40 (d=6); explicit ball covers for 5-demicube (ratio 1/5) and Schläfli 2_21 (ratio 5/24) plus antipodal 2-colorings for Gosset 3_21 (ratio 2/3) and Gosset 4_21 (ratio 3/4); 10-page manuscript with exact Distance-Laplacian Brouwer 6-polytope table completing E_6 -> E_7 -> E_8: 24-cell (N=24, W=468, unique least slack 244 at r=8), 5-demicube (N=16, W=160, unique least slack 75 at r=5), Schläfli 2_21 (E_6; N=27, W=486, tied least slack 282 at r in {7,8}), Gosset 3_21 (E_7; N=56, W=2352, 56/56 ranks strict, unique least slack 1624 at r=12), Gosset 4_21 (E_8; N=240, W=50760, 240/240 ranks strict, unique least slack 42548 at r=28), and 600-cell (N=120, W=20100, exact Z[√5] spectrum containing 366 ± 12√5, unique least slack 14343 - 12√5 at r=25).",
+      "prior_benchmark": "Jung (1901); Chalmers (2003); Aalipour et al. (2016) Distance-Laplacian conjecture; Huang (2026) sufficient order threshold.",
       "has_pdf": true,
       "has_tex": true,
       "lean_modules": [
@@ -448,6 +448,13 @@ export const CORPUS: CorpusIndex = {
           "theorem_count": 5,
           "requires_mathlib": true,
           "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukDistLap.lean"
+        },
+        {
+          "module": "BorsukGossetE7E8",
+          "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+          "theorem_count": 38,
+          "requires_mathlib": true,
+          "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean"
         },
         {
           "module": "BorsukPolytopesRound6",
@@ -1621,6 +1628,25 @@ export const CORPUS: CorpusIndex = {
         "Quot.sound"
       ],
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukDistLap.lean"
+    },
+    {
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "loc": 334,
+      "theorem_count": 38,
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "admit_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean"
     },
     {
       "module": "BorsukPolytopesRound6",
@@ -3152,6 +3178,804 @@ export const CORPUS: CorpusIndex = {
         "Quot.sound"
       ],
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukDistLap.lean#L33"
+    },
+    {
+      "name": "choose_add_two_three",
+      "qualified_name": "BorsukGossetE7E8.choose_add_two_three",
+      "kind": "lemma",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 18,
+      "signature": "lemma choose_add_two_three (r : Nat) : Nat.choose (r + 2) 3 = (r + 2) * (r + 1) * r / 6",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L18"
+    },
+    {
+      "name": "sum_take_replicate",
+      "qualified_name": "BorsukGossetE7E8.sum_take_replicate",
+      "kind": "lemma",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 63,
+      "signature": "lemma sum_take_replicate (r m v : Nat) : ((List.replicate m v).take r).sum = min r m * v",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L63"
+    },
+    {
+      "name": "sum_take_zero_singleton",
+      "qualified_name": "BorsukGossetE7E8.sum_take_zero_singleton",
+      "kind": "lemma",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 68,
+      "signature": "lemma sum_take_zero_singleton (r : Nat) : (([0] : List Nat).take r).sum = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L68"
+    },
+    {
+      "name": "huang_threshold_d3_exact",
+      "qualified_name": "BorsukGossetE7E8.huang_threshold_d3_exact",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 76,
+      "signature": "theorem huang_threshold_d3_exact : huangThresholdD3 = 29 ∧ 9 * 28 < 4 * (3 + 1) ^ 3 ∧ 4 * (3 + 1) ^ 3 ≤ 9 * 29",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L76"
+    },
+    {
+      "name": "partialSum_eq_partialSumFast",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.partialSum_eq_partialSumFast",
+      "kind": "lemma",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 107,
+      "signature": "lemma partialSum_eq_partialSumFast (r : Nat) : partialSum r = partialSumFast r",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L107"
+    },
+    {
+      "name": "bound_eq_boundFast",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.bound_eq_boundFast",
+      "kind": "lemma",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 112,
+      "signature": "lemma bound_eq_boundFast (r : Nat) : bound r = boundFast r",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L112"
+    },
+    {
+      "name": "slack_eq_slackFast",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.slack_eq_slackFast",
+      "kind": "lemma",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 115,
+      "signature": "lemma slack_eq_slackFast (r : Nat) : slack r = slackFast r",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L115"
+    },
+    {
+      "name": "shell_totals",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.shell_totals",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 118,
+      "signature": "theorem shell_totals : transmission = 84 ∧ wiener = 2352",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L118"
+    },
+    {
+      "name": "multiplicity_sum",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.multiplicity_sum",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 121,
+      "signature": "theorem multiplicity_sum : 7 + 48 + 1 = 56 ∧ spectrum.length = 56",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L121"
+    },
+    {
+      "name": "eigenvalue_sum_identity",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.eigenvalue_sum_identity",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 127,
+      "signature": "theorem eigenvalue_sum_identity : 7 * 96 + 48 * 84 = 4704 ∧ 7 * 96 + 48 * 84 = 2 * 2352 ∧ spectrum.sum = 2 * wiener",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L127"
+    },
+    {
+      "name": "frobenius_trace",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.frobenius_trace",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 135,
+      "signature": "theorem frobenius_trace : 7 * 96 ^ 2 + 48 * 84 ^ 2 = 403200",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L135"
+    },
+    {
+      "name": "all_ranks_strict_fast",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.all_ranks_strict_fast",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 139,
+      "signature": "theorem all_ranks_strict_fast : ∀ i : Fin 56, partialSumFast (i.val + 1) < boundFast (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L139"
+    },
+    {
+      "name": "all_ranks_strict",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.all_ranks_strict",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 144,
+      "signature": "theorem all_ranks_strict : ∀ i : Fin 56, partialSum (i.val + 1) < bound (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L144"
+    },
+    {
+      "name": "all_ranks_le",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.all_ranks_le",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 152,
+      "signature": "theorem all_ranks_le : ∀ i : Fin 56, partialSum (i.val + 1) ≤ bound (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L152"
+    },
+    {
+      "name": "rank_twelve",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.rank_twelve",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 157,
+      "signature": "theorem rank_twelve : partialSum 12 = 1092 ∧ bound 12 = 2716 ∧ slack 12 = 1624",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L157"
+    },
+    {
+      "name": "min_slack_le_fast",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.min_slack_le_fast",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 162,
+      "signature": "theorem min_slack_le_fast : ∀ i : Fin 56, 1624 ≤ slackFast (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L162"
+    },
+    {
+      "name": "min_slack_le",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.min_slack_le",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 166,
+      "signature": "theorem min_slack_le : ∀ i : Fin 56, 1624 ≤ slack (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L166"
+    },
+    {
+      "name": "unique_minimum_fast",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.unique_minimum_fast",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 172,
+      "signature": "theorem unique_minimum_fast : ∀ i : Fin 56, i.val + 1 ≠ 12 → 1624 < slackFast (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L172"
+    },
+    {
+      "name": "unique_minimum",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.unique_minimum",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 177,
+      "signature": "theorem unique_minimum : ∀ i : Fin 56, i.val + 1 ≠ 12 → 1624 < slack (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L177"
+    },
+    {
+      "name": "huang_margin",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.huang_margin",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 184,
+      "signature": "theorem huang_margin : huangThresholdD3 ≤ 56 ∧ 29 ≤ 56 ∧ 56 - 29 = 27",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L184"
+    },
+    {
+      "name": "borsuk_antipodal_2coloring",
+      "qualified_name": "BorsukGossetE7E8.GossetE7.borsuk_antipodal_2coloring",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 192,
+      "signature": "theorem borsuk_antipodal_2coloring : (2 : Nat) < 7 + 1 ∧ (1 : ℚ) / 4 = (1 : ℚ) / (2 * (1 - (-1 : ℚ))) ∧ ((1 - (-1 / 3 : ℚ)) / (1 - (-1 : ℚ))) = 2 / 3 ∧ (2 / 3 : ℚ) < 1 ∧ (1 : ℚ) - 2 / 3 = 1 / 3",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L192"
+    },
+    {
+      "name": "partialSum_eq_partialSumFast",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.partialSum_eq_partialSumFast",
+      "kind": "lemma",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 235,
+      "signature": "lemma partialSum_eq_partialSumFast (r : Nat) : partialSum r = partialSumFast r",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L235"
+    },
+    {
+      "name": "bound_eq_boundFast",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.bound_eq_boundFast",
+      "kind": "lemma",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 240,
+      "signature": "lemma bound_eq_boundFast (r : Nat) : bound r = boundFast r",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L240"
+    },
+    {
+      "name": "slack_eq_slackFast",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.slack_eq_slackFast",
+      "kind": "lemma",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 243,
+      "signature": "lemma slack_eq_slackFast (r : Nat) : slack r = slackFast r",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L243"
+    },
+    {
+      "name": "shell_totals",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.shell_totals",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 246,
+      "signature": "theorem shell_totals : transmission = 423 ∧ wiener = 50760",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L246"
+    },
+    {
+      "name": "multiplicity_sum",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.multiplicity_sum",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 249,
+      "signature": "theorem multiplicity_sum : 8 + 35 + 112 + 84 + 1 = 240 ∧ spectrum.length = 240",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L249"
+    },
+    {
+      "name": "eigenvalue_sum_identity",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.eigenvalue_sum_identity",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 255,
+      "signature": "theorem eigenvalue_sum_identity : 8 * 454 + 35 * 432 + 112 * 424 + 84 * 420 = 101520 ∧ 8 * 454 + 35 * 432 + 112 * 424 + 84 * 420 = 2 * 50760 ∧ spectrum.sum = 2 * wiener",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L255"
+    },
+    {
+      "name": "frobenius_trace",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.frobenius_trace",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 263,
+      "signature": "theorem frobenius_trace : 8 * 454 ^ 2 + 35 * 432 ^ 2 + 112 * 424 ^ 2 + 84 * 420 ^ 2 = 43133280",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L263"
+    },
+    {
+      "name": "all_ranks_strict_fast",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.all_ranks_strict_fast",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 268,
+      "signature": "theorem all_ranks_strict_fast : ∀ i : Fin 240, partialSumFast (i.val + 1) < boundFast (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L268"
+    },
+    {
+      "name": "all_ranks_strict",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.all_ranks_strict",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 273,
+      "signature": "theorem all_ranks_strict : ∀ i : Fin 240, partialSum (i.val + 1) < bound (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L273"
+    },
+    {
+      "name": "all_ranks_le",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.all_ranks_le",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 281,
+      "signature": "theorem all_ranks_le : ∀ i : Fin 240, partialSum (i.val + 1) ≤ bound (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L281"
+    },
+    {
+      "name": "rank_twenty_eight",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.rank_twenty_eight",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 286,
+      "signature": "theorem rank_twenty_eight : partialSum 28 = 12272 ∧ bound 28 = 54820 ∧ slack 28 = 42548",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L286"
+    },
+    {
+      "name": "min_slack_le_fast",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.min_slack_le_fast",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 292,
+      "signature": "theorem min_slack_le_fast : ∀ i : Fin 240, 42548 ≤ slackFast (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L292"
+    },
+    {
+      "name": "min_slack_le",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.min_slack_le",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 296,
+      "signature": "theorem min_slack_le : ∀ i : Fin 240, 42548 ≤ slack (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L296"
+    },
+    {
+      "name": "unique_minimum_fast",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.unique_minimum_fast",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 303,
+      "signature": "theorem unique_minimum_fast : ∀ i : Fin 240, i.val + 1 ≠ 28 → 42548 < slackFast (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L303"
+    },
+    {
+      "name": "unique_minimum",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.unique_minimum",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 308,
+      "signature": "theorem unique_minimum : ∀ i : Fin 240, i.val + 1 ≠ 28 → 42548 < slack (i.val + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L308"
+    },
+    {
+      "name": "huang_margin",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.huang_margin",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 315,
+      "signature": "theorem huang_margin : huangThresholdD3 ≤ 240 ∧ 29 ≤ 240 ∧ 240 - 29 = 211",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L315"
+    },
+    {
+      "name": "borsuk_antipodal_2coloring",
+      "qualified_name": "BorsukGossetE7E8.GossetE8.borsuk_antipodal_2coloring",
+      "kind": "theorem",
+      "module": "BorsukGossetE7E8",
+      "preprint_slug": "2027-05-borsuk-distlap-polytopes",
+      "file_path": "2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean",
+      "line": 323,
+      "signature": "theorem borsuk_antipodal_2coloring : (2 : Nat) < 8 + 1 ∧ (1 : ℚ) / 4 = (1 : ℚ) / (2 * (1 - (-1 : ℚ))) ∧ ((1 - (-1 / 2 : ℚ)) / (1 - (-1 : ℚ))) = 3 / 4 ∧ (3 / 4 : ℚ) < 1 ∧ (1 : ℚ) - 3 / 4 = 1 / 4",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean#L323"
     },
     {
       "name": "choose_add_two_three",

@@ -7,7 +7,7 @@ Runs natively over **both** local `stdio` (`npx -y @beaconlight-research/math-mc
 ## Indexed Mathematical Corpus
 
 - **8 arXiv-ready 2027 Preprints** (`main.pdf` + `main.tex`) across general relativity, extremal combinatorics, algebraic geometry, spectral graph theory, and discrete geometry ([`BeaconLight-Research/beaconlight-lean4-preprints-2027`](https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027)).
-- **9 Standalone Lean 4.33.1 Modules (`107` public theorems)** verified with `0 sorry`, `0 admit`, `0 native_decide`, and standard Lean 4 kernel axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+- **10 Standalone Lean 4.33.1 Modules (`145` public proven declarations: `134` theorems + `11` helper lemmas)** verified with `0 sorry`, `0 admit`, `0 native_decide`, and standard Lean 4 kernel axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 - **51 Solved Conjecture & Archive Bundles** (`18` unconditionally closed open conjectures/questions, `9` verified disproofs with explicit counterexamples, and `42` Zenodo-archived manuscripts across 7 public repositories including [`idirectships/solved-conjectures`](https://github.com/idirectships/solved-conjectures)).
 
 Every entry explicitly separates **unconditional theorems** from **conditional hypotheses** and computational certificate layers.
@@ -18,7 +18,7 @@ Every entry explicitly separates **unconditional theorems** from **conditional h
 |---|---|---|
 | `search_papers` | `query`, `msc_code?`, `status?` | Search 2027 preprints, solved conjectures, disproofs, and archive bundles by keyword, MSC2020 code, or resolution status. |
 | `get_paper` | `slug` | Retrieve exact theorem statements, new bounds, prior benchmark comparisons, unconditional vs. conditional scope, Lean 4 modules, and PDF/TeX/GitHub URLs. |
-| `search_lean_theorems` | `query`, `module?` | Search all `107` public Lean 4.33.1 theorems with exact file path, line number, signature, and `0 sorry` / standard-axioms metadata. |
+| `search_lean_theorems` | `query`, `module?` | Search all `145` public Lean 4.33.1 theorems and lemmas across `10` modules with exact file path, line number, signature, and `0 sorry` / standard-axioms metadata. |
 | `list_disproofs` | *(none)* | List all verified disproofs and falsified conjectures with exact counterexamples and verification receipts. |
 | `get_bibtex` | `slug` | Generate clean BibTeX and Citation File Format (`CFF 1.2.0`) citations for any paper, bundle, or repository. |
 | `get_verification_guide` | `slug?` | Return 30-second Lean 4.33.1 independent verification commands, axiom audit command, and peer-review contact (`dru@drewgarman.dev`). |
