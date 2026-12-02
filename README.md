@@ -97,6 +97,7 @@ npm run check:opsec
 Independent verification reports, counterexamples, referee critiques, and arXiv endorsement inquiries are welcomed:
 
 - **Author:** Drew Garman — BeaconLight Research (`dru@drewgarman.dev`)
+- **MCP Server Repository:** [`BeaconLight-Research/beaconlight-math-mcp`](https://github.com/BeaconLight-Research/beaconlight-math-mcp)
 - **Primary Archive:** [`BeaconLight-Research/beaconlight-lean4-preprints-2027`](https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027)
 - **Solved Conjectures Monorepo:** [`idirectships/solved-conjectures`](https://github.com/idirectships/solved-conjectures)
 
