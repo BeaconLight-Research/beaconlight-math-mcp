@@ -195,11 +195,11 @@ const PREPRINT_METADATA = {
     domain: "Discrete Geometry & Extremal Combinatorics",
     status: "unconditional",
     scope:
-      "Unconditional Lean 4.33.1 + Mathlib formalization of Lenz's orthogonal-circle lower bounds for all d >= 4, the exact 8 | n inscribed-square lower bound in R^4, and the exact n = 8 16-cell unit-distance count 24.",
+      "Unconditional Lean 4.33.1 + Mathlib formalization of Erdős's (1946) planar d = 2 unit-distance lower bound (Erdos1085LowerD2.lean: 48 public declarations, 70 total with private helpers), Lenz's orthogonal-circle lower bounds for all d >= 4, the exact 8 | n inscribed-square lower bound in R^4, and the exact n = 8 16-cell unit-distance count 24.",
     exact_result:
-      "Explicit Turán-sharp bound f_d(n) >= ((p-1)/(2p)) n^2 - p/8 (p = floor(d/2)) matching FormalConjectures/ErdosProblems/1085.lean (erdos_1085.variants.lower_d4_lenz); exact 8 | n lower bound f_4(n) >= n^2/4 + n in R^4 via rotated inscribed unit squares; exact 16-cell count unitDistNum(sqConfig 1) = 24 giving f_4(8) >= 24.",
+      "Planar d = 2 lower bound exists c > 0, eventually n^(1 + c / log log n) < f_2(n) (erdos_1085.variants.lower_d2) via self-contained Gaussian-integer scaled-lattice engine, Gauss circle bound, Mertens' theorem, and Chebyshev lower bound for primes p = 1 (mod 4); explicit Turán-sharp bound f_d(n) >= ((p-1)/(2p)) n^2 - p/8 (p = floor(d/2)) matching FormalConjectures/ErdosProblems/1085.lean (erdos_1085.variants.lower_d4_lenz); exact 8 | n lower bound f_4(n) >= n^2/4 + n in R^4 via rotated inscribed unit squares; exact 16-cell count unitDistNum(sqConfig 1) = 24 giving f_4(8) >= 24.",
     prior_benchmark:
-      "Lenz (1955); Erdős (1960); google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1085.lean).",
+      "Erdős (1946); Lenz (1955); Erdős (1960); google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1085.lean).",
     year: 2027,
   },
   "2027-05-erdos-503-isosceles": {
@@ -632,7 +632,7 @@ const PUBLIC_REPOSITORIES = [
     url: PREPRINTS_REPO_URL,
     msc2020: ["83C57", "05C35", "14C30", "05C50", "52C10", "52C17", "68V20"],
     summary:
-      "8 arXiv-ready 2027 preprints and 12 Lean 4.33.1 modules (211 public proven declarations: 156 theorems + 55 helper lemmas; 0 sorry, 0 native_decide, standard axioms only).",
+      "8 arXiv-ready 2027 preprints and 13 Lean 4.33.1 modules (259 public proven declarations: 164 theorems + 95 helper lemmas; 0 sorry, 0 native_decide, standard axioms only).",
   },
   {
     slug: "solved-conjectures",

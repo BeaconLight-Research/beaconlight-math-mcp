@@ -15,8 +15,8 @@
   "stats": {
     "preprints_2027_manuscripts": 8,
     "preprints_2027_entries": 11,
-    "lean4_modules_2027": 12,
-    "lean4_theorems_2027": 211,
+    "lean4_modules_2027": 13,
+    "lean4_theorems_2027": 259,
     "sorry_count": 0,
     "native_decide_count": 0,
     "custom_axioms": 0,
@@ -41,7 +41,7 @@
         "52C17",
         "68V20"
       ],
-      "summary": "8 arXiv-ready 2027 preprints and 12 Lean 4.33.1 modules (211 public proven declarations: 156 theorems + 55 helper lemmas; 0 sorry, 0 native_decide, standard axioms only)."
+      "summary": "8 arXiv-ready 2027 preprints and 13 Lean 4.33.1 modules (259 public proven declarations: 164 theorems + 95 helper lemmas; 0 sorry, 0 native_decide, standard axioms only)."
     },
     {
       "slug": "solved-conjectures",
@@ -472,7 +472,7 @@
     {
       "slug": "2027-05-erdos-1085-lenz",
       "collection": "2027-preprints",
-      "title": "Erdős Problem 1085: Lenz Orthogonal-Circle Lower Bounds in Lean 4.33.1",
+      "title": "Erdős Problem 1085: Planar ($d = 2$) and Lenz ($d \\ge 4$) Unit-Distance Lower Bounds in Lean 4.33.1",
       "author": "Drew Garman",
       "affiliation": "BeaconLight Research",
       "contact": "dru@drewgarman.dev",
@@ -485,12 +485,13 @@
       "msc2020": [
         "52C10",
         "05C35",
+        "11N05",
         "68V20"
       ],
       "status": "unconditional",
-      "scope": "Unconditional Lean 4.33.1 + Mathlib formalization of Lenz's orthogonal-circle lower bounds for all d >= 4, the exact 8 | n inscribed-square lower bound in R^4, and the exact n = 8 16-cell unit-distance count 24.",
-      "exact_result": "Explicit Turán-sharp bound f_d(n) >= ((p-1)/(2p)) n^2 - p/8 (p = floor(d/2)) matching FormalConjectures/ErdosProblems/1085.lean (erdos_1085.variants.lower_d4_lenz); exact 8 | n lower bound f_4(n) >= n^2/4 + n in R^4 via rotated inscribed unit squares; exact 16-cell count unitDistNum(sqConfig 1) = 24 giving f_4(8) >= 24.",
-      "prior_benchmark": "Lenz (1955); Erdős (1960); google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1085.lean).",
+      "scope": "Unconditional Lean 4.33.1 + Mathlib formalization of Erdős's (1946) planar d = 2 unit-distance lower bound (Erdos1085LowerD2.lean: 48 public declarations, 70 total with private helpers), Lenz's orthogonal-circle lower bounds for all d >= 4, the exact 8 | n inscribed-square lower bound in R^4, and the exact n = 8 16-cell unit-distance count 24.",
+      "exact_result": "Planar d = 2 lower bound exists c > 0, eventually n^(1 + c / log log n) < f_2(n) (erdos_1085.variants.lower_d2) via self-contained Gaussian-integer scaled-lattice engine, Gauss circle bound, Mertens' theorem, and Chebyshev lower bound for primes p = 1 (mod 4); explicit Turán-sharp bound f_d(n) >= ((p-1)/(2p)) n^2 - p/8 (p = floor(d/2)) matching FormalConjectures/ErdosProblems/1085.lean (erdos_1085.variants.lower_d4_lenz); exact 8 | n lower bound f_4(n) >= n^2/4 + n in R^4 via rotated inscribed unit squares; exact 16-cell count unitDistNum(sqConfig 1) = 24 giving f_4(8) >= 24.",
+      "prior_benchmark": "Erdős (1946); Lenz (1955); Erdős (1960); google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1085.lean).",
       "has_pdf": false,
       "has_tex": false,
       "lean_modules": [
@@ -500,6 +501,13 @@
           "theorem_count": 8,
           "requires_mathlib": true,
           "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean"
+        },
+        {
+          "module": "Erdos1085LowerD2",
+          "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+          "theorem_count": 48,
+          "requires_mathlib": true,
+          "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean"
         }
       ],
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-05-erdos-1085-lenz"
@@ -1753,6 +1761,25 @@
         "Quot.sound"
       ],
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean"
+    },
+    {
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "loc": 2284,
+      "theorem_count": 48,
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "admit_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean"
     },
     {
       "module": "Erdos503Isosceles",
@@ -4838,6 +4865,1014 @@
         "Quot.sound"
       ],
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085Lenz.lean#L792"
+    },
+    {
+      "name": "normNat_cast_int",
+      "qualified_name": "Erdos1085.normNat_cast_int",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 76,
+      "signature": "lemma normNat_cast_int (z : GaussianInt) : (normNat z : ℤ) = z.norm",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L76"
+    },
+    {
+      "name": "normNat_eq_sq_add_sq",
+      "qualified_name": "Erdos1085.normNat_eq_sq_add_sq",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 80,
+      "signature": "lemma normNat_eq_sq_add_sq (z : GaussianInt) : (normNat z : ℤ) = z.re ^ 2 + z.im ^ 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L80"
+    },
+    {
+      "name": "normNat_mul",
+      "qualified_name": "Erdos1085.normNat_mul",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 84,
+      "signature": "lemma normNat_mul (z w : GaussianInt) : normNat (z * w) = normNat z * normNat w",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L84"
+    },
+    {
+      "name": "normNat_pow",
+      "qualified_name": "Erdos1085.normNat_pow",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 88,
+      "signature": "lemma normNat_pow (z : GaussianInt) (k : ℕ) : normNat (z ^ k) = normNat z ^ k",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L88"
+    },
+    {
+      "name": "normNat_star",
+      "qualified_name": "Erdos1085.normNat_star",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 93,
+      "signature": "lemma normNat_star (z : GaussianInt) : normNat (star z) = normNat z",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L93"
+    },
+    {
+      "name": "normNat_one",
+      "qualified_name": "Erdos1085.normNat_one",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 97,
+      "signature": "lemma normNat_one : normNat 1 = 1",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L97"
+    },
+    {
+      "name": "normNat_zero",
+      "qualified_name": "Erdos1085.normNat_zero",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 100,
+      "signature": "lemma normNat_zero : normNat 0 = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L100"
+    },
+    {
+      "name": "normNat_natCast",
+      "qualified_name": "Erdos1085.normNat_natCast",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 103,
+      "signature": "lemma normNat_natCast (n : ℕ) : normNat (n : GaussianInt) = n ^ 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L103"
+    },
+    {
+      "name": "normNat_eq_zero",
+      "qualified_name": "Erdos1085.normNat_eq_zero",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 110,
+      "signature": "lemma normNat_eq_zero {z : GaussianInt} : normNat z = 0 ↔ z = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L110"
+    },
+    {
+      "name": "normNat_pos",
+      "qualified_name": "Erdos1085.normNat_pos",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 114,
+      "signature": "lemma normNat_pos {z : GaussianInt} : 0 < normNat z ↔ z ≠ 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L114"
+    },
+    {
+      "name": "mul_star_eq_normNat",
+      "qualified_name": "Erdos1085.mul_star_eq_normNat",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 117,
+      "signature": "lemma mul_star_eq_normNat (z : GaussianInt) : z * star z = (normNat z : GaussianInt)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L117"
+    },
+    {
+      "name": "isUnit_iff_normNat_eq_one",
+      "qualified_name": "Erdos1085.isUnit_iff_normNat_eq_one",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 122,
+      "signature": "lemma isUnit_iff_normNat_eq_one {z : GaussianInt} : IsUnit z ↔ normNat z = 1",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L122"
+    },
+    {
+      "name": "prime_of_normNat_prime",
+      "qualified_name": "Erdos1085.prime_of_normNat_prime",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 132,
+      "signature": "lemma prime_of_normNat_prime {g : GaussianInt} (h : (normNat g).Prime) : Prime g",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L132"
+    },
+    {
+      "name": "prime_natCast_of_mod_four_eq_three",
+      "qualified_name": "Erdos1085.prime_natCast_of_mod_four_eq_three",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 150,
+      "signature": "lemma prime_natCast_of_mod_four_eq_three {q : ℕ} (hq : q.Prime) (hq3 : q % 4 = 3) : Prime (q : GaussianInt)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L150"
+    },
+    {
+      "name": "not_dvd_star_of_normNat_prime_mod_four_eq_one",
+      "qualified_name": "Erdos1085.not_dvd_star_of_normNat_prime_mod_four_eq_one",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 193,
+      "signature": "lemma not_dvd_star_of_normNat_prime_mod_four_eq_one {g : GaussianInt} (hp : (normNat g).Prime) (hp1 : normNat g % 4 = 1) : ¬ (g ∣ star g)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L193"
+    },
+    {
+      "name": "normNat_splitPrime",
+      "qualified_name": "Erdos1085.normNat_splitPrime",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 253,
+      "signature": "lemma normNat_splitPrime {p : ℕ} (hp : p.Prime) (hp1 : p % 4 = 1) : normNat (splitPrime p) = p",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L253"
+    },
+    {
+      "name": "prime_splitPrime",
+      "qualified_name": "Erdos1085.prime_splitPrime",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 264,
+      "signature": "lemma prime_splitPrime {p : ℕ} (hp : p.Prime) (hp1 : p % 4 = 1) : Prime (splitPrime p)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L264"
+    },
+    {
+      "name": "prime_star_splitPrime",
+      "qualified_name": "Erdos1085.prime_star_splitPrime",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 269,
+      "signature": "lemma prime_star_splitPrime {p : ℕ} (hp : p.Prime) (hp1 : p % 4 = 1) : Prime (star (splitPrime p))",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L269"
+    },
+    {
+      "name": "splitPrime_not_dvd_star",
+      "qualified_name": "Erdos1085.splitPrime_not_dvd_star",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 275,
+      "signature": "lemma splitPrime_not_dvd_star {p : ℕ} (hp : p.Prime) (hp1 : p % 4 = 1) : ¬ (splitPrime p ∣ star (splitPrime p))",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L275"
+    },
+    {
+      "name": "splitPrime_mul_star",
+      "qualified_name": "Erdos1085.splitPrime_mul_star",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 281,
+      "signature": "lemma splitPrime_mul_star {p : ℕ} (hp : p.Prime) (hp1 : p % 4 = 1) : splitPrime p * star (splitPrime p) = (p : GaussianInt)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L281"
+    },
+    {
+      "name": "representations_of_prod_primes_mod_four_eq_one",
+      "qualified_name": "Erdos1085.representations_of_prod_primes_mod_four_eq_one",
+      "kind": "theorem",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 287,
+      "signature": "theorem representations_of_prod_primes_mod_four_eq_one (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime ∧ p % 4 = 1) : ∃ V : Finset (ℤ × ℤ), V.card = 2 ^ S.card ∧ ∀ v ∈ V, v.1 ^ 2 + v.2 ^ 2 = ((∏ p ∈ S, p : ℕ) : ℤ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L287"
+    },
+    {
+      "name": "gridPt_injective",
+      "qualified_name": "Erdos1085.gridPt_injective",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 374,
+      "signature": "lemma gridPt_injective {M : ℕ} (hM : 0 < M) : Function.Injective (fun p : ℤ × ℤ => gridPt M p.1 p.2)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L374"
+    },
+    {
+      "name": "dist_gridPt_eq_one",
+      "qualified_name": "Erdos1085.dist_gridPt_eq_one",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 387,
+      "signature": "lemma dist_gridPt_eq_one {M : ℕ} (hM : 0 < M) {a₁ b₁ a₂ b₂ : ℤ} (h : (a₂ - a₁) ^ 2 + (b₂ - b₁) ^ 2 = (M : ℤ)) : dist (gridPt M a₁ b₁) (gridPt M a₂ b₂) = 1",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L387"
+    },
+    {
+      "name": "scaled_lattice_lower_bound",
+      "qualified_name": "Erdos1085.scaled_lattice_lower_bound",
+      "kind": "theorem",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 410,
+      "signature": "theorem scaled_lattice_lower_bound {M n : ℕ} (hM : 1 ≤ M) (hn : 64 * M ≤ n) (V : Finset (ℤ × ℤ)) (hV : ∀ v ∈ V, v.1 ^ 2 + v.2 ^ 2 = (M : ℤ)) : ((n : ℝ) / 8) * (V.card : ℝ) ≤ (f 2 n : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L410"
+    },
+    {
+      "name": "erdos_1085_finite_prime_product",
+      "qualified_name": "Erdos1085.erdos_1085_finite_prime_product",
+      "kind": "theorem",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 584,
+      "signature": "theorem erdos_1085_finite_prime_product (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime ∧ p % 4 = 1) {n : ℕ} (hn : 64 * (∏ p ∈ S, p) ≤ n) : ((n : ℝ) / 8) * (2 : ℝ) ^ S.card ≤ (f 2 n : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L584"
+    },
+    {
+      "name": "mem_gaussBall",
+      "qualified_name": "Erdos1085.mem_gaussBall",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 604,
+      "signature": "lemma mem_gaussBall {N : ℕ} {z : GaussianInt} : z ∈ gaussBall N ↔ 0 < normNat z ∧ normNat z ≤ N",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L604"
+    },
+    {
+      "name": "gaussBall_zero",
+      "qualified_name": "Erdos1085.gaussBall_zero",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 625,
+      "signature": "lemma gaussBall_zero : gaussBall 0 = ∅",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L625"
+    },
+    {
+      "name": "gaussBall_card_error",
+      "qualified_name": "Erdos1085.gaussBall_card_error",
+      "kind": "theorem",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 694,
+      "signature": "theorem gaussBall_card_error {N : ℕ} (hN : 1 ≤ N) : |((gaussBall N).card : ℝ) - π * (N : ℝ)| ≤ 32 * Real.sqrt N",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L694"
+    },
+    {
+      "name": "gaussBall_card_le",
+      "qualified_name": "Erdos1085.gaussBall_card_le",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 800,
+      "signature": "lemma gaussBall_card_le (N : ℕ) : ((gaussBall N).card : ℝ) ≤ 36 * (N : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L800"
+    },
+    {
+      "name": "normNat_pi2",
+      "qualified_name": "Erdos1085.normNat_pi2",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 819,
+      "signature": "lemma normNat_pi2 : normNat pi2 = 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L819"
+    },
+    {
+      "name": "prime_pi2",
+      "qualified_name": "Erdos1085.prime_pi2",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 823,
+      "signature": "lemma prime_pi2 : Prime pi2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L823"
+    },
+    {
+      "name": "pi2_mul_star",
+      "qualified_name": "Erdos1085.pi2_mul_star",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 826,
+      "signature": "lemma pi2_mul_star : pi2 * star pi2 = (2 : GaussianInt)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L826"
+    },
+    {
+      "name": "pi2_dvd_star_iff",
+      "qualified_name": "Erdos1085.pi2_dvd_star_iff",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 830,
+      "signature": "lemma pi2_dvd_star_iff (z : GaussianInt) : pi2 ∣ star z ↔ pi2 ∣ z",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L830"
+    },
+    {
+      "name": "dvd_pow_le_normNat",
+      "qualified_name": "Erdos1085.dvd_pow_le_normNat",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 851,
+      "signature": "lemma dvd_pow_le_normNat {g z : GaussianInt} {k : ℕ} (hg : 2 ≤ normNat g) (hz : z ≠ 0) (hdvd : g ^ k ∣ z) : k ≤ normNat z",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L851"
+    },
+    {
+      "name": "valG_eq_card_Icc",
+      "qualified_name": "Erdos1085.valG_eq_card_Icc",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 865,
+      "signature": "lemma valG_eq_card_Icc {g z : GaussianInt} {M : ℕ} (hg : 2 ≤ normNat g) (hz : z ≠ 0) (hM : normNat z ≤ M) : valG g z = ((Finset.Icc 1 M).filter (fun k => g ^ k ∣ z)).card",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L865"
+    },
+    {
+      "name": "valG_of_not_dvd",
+      "qualified_name": "Erdos1085.valG_of_not_dvd",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 878,
+      "signature": "lemma valG_of_not_dvd {g z : GaussianInt} (h : ¬ g ∣ z) : valG g z = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L878"
+    },
+    {
+      "name": "valG_mul_self",
+      "qualified_name": "Erdos1085.valG_mul_self",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 885,
+      "signature": "lemma valG_mul_self {g w : GaussianInt} (hg : 2 ≤ normNat g) (hw : w ≠ 0) : valG g (g * w) = valG g w + 1",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L885"
+    },
+    {
+      "name": "prime_pow_dvd_mul_of_not_dvd",
+      "qualified_name": "Erdos1085.prime_pow_dvd_mul_of_not_dvd",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 924,
+      "signature": "lemma prime_pow_dvd_mul_of_not_dvd {g c w : GaussianInt} (hgp : Prime g) (hnc : ¬ g ∣ c) (k : ℕ) : g ^ k ∣ c * w ↔ g ^ k ∣ w",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L924"
+    },
+    {
+      "name": "valG_mul_of_not_dvd",
+      "qualified_name": "Erdos1085.valG_mul_of_not_dvd",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 944,
+      "signature": "lemma valG_mul_of_not_dvd {g c w : GaussianInt} (hgp : Prime g) (hg : 2 ≤ normNat g) (hnc : ¬ g ∣ c) (hc : c ≠ 0) (hw : w ≠ 0) : valG g (c * w) = valG g w",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L944"
+    },
+    {
+      "name": "padicValNat_two_normNat",
+      "qualified_name": "Erdos1085.padicValNat_two_normNat",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 956,
+      "signature": "lemma padicValNat_two_normNat (z : GaussianInt) (hz : z ≠ 0) : padicValNat 2 (normNat z) = valG pi2 z",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L956"
+    },
+    {
+      "name": "padicValNat_mod_three_normNat",
+      "qualified_name": "Erdos1085.padicValNat_mod_three_normNat",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 983,
+      "signature": "lemma padicValNat_mod_three_normNat {q : ℕ} (hq : q.Prime) (hq3 : q % 4 = 3) (z : GaussianInt) (hz : z ≠ 0) : padicValNat q (normNat z) = 2 * valG (q : GaussianInt) z",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L983"
+    },
+    {
+      "name": "padicValNat_mod_one_normNat",
+      "qualified_name": "Erdos1085.padicValNat_mod_one_normNat",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 1019,
+      "signature": "lemma padicValNat_mod_one_normNat {p : ℕ} (hp : p.Prime) (hp1 : p % 4 = 1) (z : GaussianInt) (hz : z ≠ 0) : padicValNat p (normNat z) = valG (splitPrime p) z + valG (star (splitPrime p)) z",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L1019"
+    },
+    {
+      "name": "sum_valG_gaussBall",
+      "qualified_name": "Erdos1085.sum_valG_gaussBall",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 1079,
+      "signature": "lemma sum_valG_gaussBall {g : GaussianInt} (hg : 2 ≤ normNat g) (N : ℕ) : ∑ z ∈ gaussBall N, valG g z = ∑ k ∈ Finset.Icc 1 N, (gaussBall (N / normNat g ^ k)).card",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L1079"
+    },
+    {
+      "name": "log_normNat_eq_sum_padicValNat",
+      "qualified_name": "Erdos1085.log_normNat_eq_sum_padicValNat",
+      "kind": "lemma",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 1124,
+      "signature": "lemma log_normNat_eq_sum_padicValNat {N : ℕ} {z : GaussianInt} (hz : z ∈ gaussBall N) : Real.log (normNat z : ℝ) = ∑ p ∈ (Finset.Icc 1 N).filter Nat.Prime, (padicValNat p (normNat z) : ℝ) * Real.log (p : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L1124"
+    },
+    {
+      "name": "sum_log_normNat_gaussBall",
+      "qualified_name": "Erdos1085.sum_log_normNat_gaussBall",
+      "kind": "theorem",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 1164,
+      "signature": "theorem sum_log_normNat_gaussBall {N : ℕ} (hN : 2 ≤ N) : ∑ z ∈ gaussBall N, Real.log (normNat z : ℝ) = Real.log 2 * (∑ k ∈ Finset.Icc 1 N, ((gaussBall (N / 2 ^ k)).card : ℝ)) + 2 * (∑ q ∈ primesMod3 N, Real.log (q : ℝ) * ∑ k ∈ Finset.Icc 1 N, ((gaussBall (N / q ^ (2 * k))).card : ℝ)) + 2 * (∑ p ∈ primesMod1 N, Real.log",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L1164"
+    },
+    {
+      "name": "mertens_primesMod1",
+      "qualified_name": "Erdos1085.mertens_primesMod1",
+      "kind": "theorem",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 1743,
+      "signature": "theorem mertens_primesMod1 {N : ℕ} (hN : 1 ≤ N) : |(∑ p ∈ primesMod1 N, Real.log (p : ℝ) / (p : ℝ)) - (1 / 2) * Real.log N| ≤ 500",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L1743"
+    },
+    {
+      "name": "primesMod1_card_lower_bound",
+      "qualified_name": "Erdos1085.primesMod1_card_lower_bound",
+      "kind": "theorem",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 2024,
+      "signature": "theorem primesMod1_card_lower_bound : ∃ c₁ > (0 : ℝ), ∃ N₀ : ℕ, ∀ N ≥ N₀, c₁ * (N : ℝ) / Real.log N ≤ ((primesMod1 N).card : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L2024"
+    },
+    {
+      "name": "erdos_1085.variants.lower_d2",
+      "qualified_name": "Erdos1085.erdos_1085.variants.lower_d2",
+      "kind": "theorem",
+      "module": "Erdos1085LowerD2",
+      "preprint_slug": "2027-05-erdos-1085-lenz",
+      "file_path": "2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean",
+      "line": 2123,
+      "signature": "theorem erdos_1085.variants.lower_d2 : ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (1 + c / log (log n)) < f 2 n",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-05-erdos-1085-lenz/Erdos1085LowerD2.lean#L2123"
     },
     {
       "name": "dist_eq_of_dist_sq_eq",
