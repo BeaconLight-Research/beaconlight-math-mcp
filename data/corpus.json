@@ -15,17 +15,17 @@
   "stats": {
     "preprints_2027_manuscripts": 8,
     "preprints_2027_entries": 11,
-    "lean4_modules_2027": 13,
-    "lean4_theorems_2027": 259,
+    "lean4_modules_2027": 14,
+    "lean4_theorems_2027": 308,
     "sorry_count": 0,
     "native_decide_count": 0,
     "custom_axioms": 0,
-    "solved_conjectures_flagship": 19,
+    "solved_conjectures_flagship": 21,
     "solved_conjectures_archive": 28,
     "solved_conjectures_unconditionally_closed_problems": 18,
     "verified_disproofs": 9,
     "zenodo_archived_papers": 42,
-    "public_repositories": 8,
+    "public_repositories": 12,
     "visual_walkthroughs": 3
   },
   "repositories": [
@@ -41,7 +41,47 @@
         "52C17",
         "68V20"
       ],
-      "summary": "8 arXiv-ready 2027 preprints and 13 Lean 4.33.1 modules (259 public proven declarations: 164 theorems + 95 helper lemmas; 0 sorry, 0 native_decide, standard axioms only)."
+      "summary": "8 arXiv-ready 2027 preprints and 14 Lean 4.33.1 modules (308 public proven declarations: 191 theorems + 117 helper lemmas; 0 sorry, 0 native_decide, standard axioms only), including 9 strict spherical-code world records in TammesRound10Records.lean."
+    },
+    {
+      "slug": "palomar-erdos-1085",
+      "url": "https://github.com/BeaconLight-Research/palomar-erdos-1085",
+      "msc2020": [
+        "52C10",
+        "05C35",
+        "11N05",
+        "68V20"
+      ],
+      "summary": "Palomar-Registry Lean 4.35.0 + Mathlib formalization of Erdős Problem #1085 lower bounds (lower_d2 and lower_d4_lenz), verified mechanically and with nanoda (0 sorry, standard axioms)."
+    },
+    {
+      "slug": "palomar-erdos-503",
+      "url": "https://github.com/BeaconLight-Research/palomar-erdos-503",
+      "msc2020": [
+        "52C10",
+        "52C17",
+        "68V20"
+      ],
+      "summary": "Palomar-Registry Lean 4.35.0 + Mathlib formalization of Erdős Problem #503 isosceles-set lower bounds (general lower_bound plus exact tight bounds R^6 >= 28 and R^8 >= 45)."
+    },
+    {
+      "slug": "palomar-erdos-1008",
+      "url": "https://github.com/BeaconLight-Research/palomar-erdos-1008",
+      "msc2020": [
+        "05C35",
+        "68V20"
+      ],
+      "summary": "Palomar-Registry Lean 4.35.0 + Mathlib formalization of Erdős Problem #1008 C_4-free subgraph variants (folkman, three_quarters, lower_bound)."
+    },
+    {
+      "slug": "palomar-erdos-78",
+      "url": "https://github.com/BeaconLight-Research/palomar-erdos-78",
+      "msc2020": [
+        "05D10",
+        "05C55",
+        "68V20"
+      ],
+      "summary": "Palomar-Registry Lean 4.35.0 + Mathlib formalization of Erdős's 1947 non-constructive exponential lower bound for diagonal Ramsey numbers (Erdős Problem #78)."
     },
     {
       "slug": "solved-conjectures",
@@ -388,9 +428,9 @@
         "68V20"
       ],
       "status": "unconditional",
-      "scope": "Unconditional exact algebraic constructions and Lean 4 arithmetic/root-isolation proofs.",
-      "exact_result": "Delsarte LP sharpness for A(5, 1/5) = 16 and A(6, 1/4) = 27; degree-6 root isolation on S^3 (N = 26); rotated orthoplex antiprism family classifying tight-frame collapse exclusively to cube (2,1) and 5-demicube (4,4).",
-      "prior_benchmark": "Delsarte-Goethals-Seidel (1977); Ballinger et al. (2009); Ericson-Zinoviev (2001).",
+      "scope": "Unconditional exact algebraic constructions and 3 Lean 4.33.1 modules (TammesExactCerts.lean, TammesOrthoplexFamily.lean, TammesRound10Records.lean: 0 sorry, 0 native_decide, standard kernel axioms only), including 27 public theorems and 22 helper lemmas in TammesRound10Records.lean certifying 9 strict spherical-code world records over spherical-codes.org.",
+      "exact_result": "9 strict Lean-4-verified spherical-code world records over Cohn's spherical-codes.org via complex Butson-3 / Paley-3 triangle antiprisms: S^24 (d=25, N in {69,70,71,72}) via 2-block circulant BH(12,3) achieving t* = (8*sqrt(3)-1)/191 = 0.067311028589 (beating 0.073124 at N=72) and S^28 (d=29, N in {80,81,82,83,84}) via Paley-3 CW(14,13) achieving t* = (4*sqrt(13)-1)/207 = 0.064841570540 (beating 0.072018 at N=84); rational-Gram antiprism codes on S^10 (N=30, t*=1/9) and S^18 (N=54, t*=1/13); S^4 (N=20) cubic root isolation; Delsarte LP sharpness for A(5, 1/5) = 16 and A(6, 1/4) = 27; degree-6 root isolation on S^3 (N = 26); rotated orthoplex antiprism family classifying tight-frame collapse exclusively to cube (2,1) and 5-demicube (4,4).",
+      "prior_benchmark": "Cohn's Table of Spherical Codes (spherical-codes.org); Delsarte-Goethals-Seidel (1977); Ballinger et al. (2009); Ericson-Zinoviev (2001).",
       "has_pdf": true,
       "has_tex": true,
       "lean_modules": [
@@ -407,6 +447,13 @@
           "theorem_count": 12,
           "requires_mathlib": true,
           "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesOrthoplexFamily.lean"
+        },
+        {
+          "module": "TammesRound10Records",
+          "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+          "theorem_count": 49,
+          "requires_mathlib": true,
+          "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean"
         }
       ],
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-04-tammes-spherical-codes",
@@ -987,6 +1034,48 @@
       "github_url": "https://github.com/idirectships/solved-conjectures/tree/main/solves/cat0-antiprism-tensor-rank",
       "pdf_url": "https://github.com/idirectships/solved-conjectures/blob/main/solves/cat0-antiprism-tensor-rank/paper.pdf",
       "tex_url": "https://github.com/idirectships/solved-conjectures/blob/main/solves/cat0-antiprism-tensor-rank/paper.tex",
+      "year": 2026
+    },
+    {
+      "slug": "tammes-spherical-codes-records",
+      "collection": "solved-conjectures",
+      "rank": 20,
+      "title": "Nine New Spherical-Code World Records ($d = 25, N \\in \\{69..72\\}$ & $d = 29, N \\in \\{80..84\\}$) — Complex Butson-3 $\\mathrm{BH}(12,3)$ & Paley-3 $\\mathrm{CW}(14,13)$ triangle antiprism codes on $S^{24}$ & $S^{28}$",
+      "source_reference": "Henry Cohn (spherical-codes.org)",
+      "exact_result": "9 NEW SPHERICAL-CODE WORLD RECORDS — $191t^2+2t-1=0$ ($t^(12) \\approx 0.067311$, $\\Delta = -0.005813$ at $N=72$) & $207t^2+2t-1=0$ ($t^(13) \\approx 0.064842$, $\\Delta = -0.007176$ at $N=84$); plus rational-Gram codes on $S^{10}, S^{18}$ & $S^4$ cubic root isolation",
+      "prior_benchmark": "Henry Cohn (spherical-codes.org)",
+      "verification_coverage": "Lean 4",
+      "has_lean4": true,
+      "status": "unconditional",
+      "scope": "Unconditional across full published domain.",
+      "msc2020": [
+        "52C17",
+        "68V20"
+      ],
+      "github_url": "https://github.com/idirectships/solved-conjectures/tree/main/solves/tammes-spherical-codes-records",
+      "year": 2026
+    },
+    {
+      "slug": "borsuk-distlap-6-polytopes",
+      "collection": "solved-conjectures",
+      "rank": 21,
+      "title": "Six-Polytope Borsuk & Distance-Laplacian Verification ($E_6 \\to E_7 \\to E_8$ & 600-Cell) — 24-cell, 5-demicube, Schläfli $2_{21}$ ($E_6$), Gosset $3_{21}$ ($E_7$), Gosset $4_{21}$ ($E_8$), & 600-cell",
+      "source_reference": "Zhou–Wang–Chai (CAM 44, 2025) · Huang (AIMS Math. 11, 2026) · Jung (1901)",
+      "exact_result": "UNCONDITIONAL 6-POLYTOPE BROUWER & BORSUK + NEAR-JUNG COVERS — Strict all-rank $U_r < W + \\binom{r+2}{3}$ across all 6 polytopes (min slacks 244, 75, 282, 1624, 42548, $14343-12\\sqrt{5}$), $E_8$ quotient $\\mathrm{srg}(120,56,28,24)$, & antipodal/barycenter covers (general $d \\in \\{4,5,6\\}$ cover conditional on near-Jung $R^2$)",
+      "prior_benchmark": "Zhou–Wang–Chai (CAM 44, 2025) · Huang (AIMS Math. 11, 2026) · Jung (1901)",
+      "verification_coverage": "Lean 4 + Exact Verifier + LaTeX PDF",
+      "has_lean4": true,
+      "status": "conditional",
+      "scope": "Conditional on stated literature theorems (see exact_result); zero unverified shortcuts.",
+      "msc2020": [
+        "05C50",
+        "05E45",
+        "52C17",
+        "68V20"
+      ],
+      "github_url": "https://github.com/idirectships/solved-conjectures/tree/main/solves/borsuk-distlap-6-polytopes",
+      "pdf_url": "https://github.com/idirectships/solved-conjectures/blob/main/solves/borsuk-distlap-6-polytopes/main.pdf",
+      "tex_url": "https://github.com/idirectships/solved-conjectures/blob/main/solves/borsuk-distlap-6-polytopes/main.tex",
       "year": 2026
     }
   ],
@@ -1685,6 +1774,25 @@
         "Quot.sound"
       ],
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesOrthoplexFamily.lean"
+    },
+    {
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "loc": 806,
+      "theorem_count": 49,
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "admit_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean"
     },
     {
       "module": "BorsukDistLap",
@@ -3206,6 +3314,1035 @@
         "Quot.sound"
       ],
       "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesOrthoplexFamily.lean#L97"
+    },
+    {
+      "name": "omegaC_re",
+      "qualified_name": "TammesRound10Records.omegaC_re",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 57,
+      "signature": "lemma omegaC_re : omegaC.re = -(1 / 2 : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L57"
+    },
+    {
+      "name": "omegaC_im",
+      "qualified_name": "TammesRound10Records.omegaC_im",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 58,
+      "signature": "lemma omegaC_im : omegaC.im = Real.sqrt 3 / 2",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L58"
+    },
+    {
+      "name": "omegaC_sq",
+      "qualified_name": "TammesRound10Records.omegaC_sq",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 60,
+      "signature": "lemma omegaC_sq : omegaC ^ 2 = -1 - omegaC",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L60"
+    },
+    {
+      "name": "star_omegaC",
+      "qualified_name": "TammesRound10Records.star_omegaC",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 68,
+      "signature": "lemma star_omegaC : star omegaC = -1 - omegaC",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L68"
+    },
+    {
+      "name": "omegaC_mul_star",
+      "qualified_name": "TammesRound10Records.omegaC_mul_star",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 74,
+      "signature": "lemma omegaC_mul_star : omegaC * star omegaC = 1",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L74"
+    },
+    {
+      "name": "omegaC_cube",
+      "qualified_name": "TammesRound10Records.omegaC_cube",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 83,
+      "signature": "lemma omegaC_cube : omegaC ^ 3 = 1",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L83"
+    },
+    {
+      "name": "omegaC_pow_mul_star",
+      "qualified_name": "TammesRound10Records.omegaC_pow_mul_star",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 91,
+      "signature": "lemma omegaC_pow_mul_star (a : ℕ) : omegaC ^ a * star (omegaC ^ a) = 1",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L91"
+    },
+    {
+      "name": "omegaC_pow_re_eq",
+      "qualified_name": "TammesRound10Records.omegaC_pow_re_eq",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 102,
+      "signature": "lemma omegaC_pow_re_eq (a b : Fin 3) (hab : a ≠ b) : (omegaC ^ (a : ℕ) * star (omegaC ^ (b : ℕ))).re = -(1 / 2 : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L102"
+    },
+    {
+      "name": "neg_omegaC_triple_re_le",
+      "qualified_name": "TammesRound10Records.neg_omegaC_triple_re_le",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 126,
+      "signature": "lemma neg_omegaC_triple_re_le (a b c : Fin 3) : -(omegaC ^ (a : ℕ) * star (omegaC ^ (b : ℕ) * omegaC ^ (c : ℕ))).re ≤ (1 / 2 : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L126"
+    },
+    {
+      "name": "ZOmega.toComplex_zero",
+      "qualified_name": "TammesRound10Records.ZOmega.toComplex_zero",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 160,
+      "signature": "lemma ZOmega.toComplex_zero : ZOmega.zero.toComplex = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L160"
+    },
+    {
+      "name": "ZOmega.toComplex_one",
+      "qualified_name": "TammesRound10Records.ZOmega.toComplex_one",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 163,
+      "signature": "lemma ZOmega.toComplex_one : ZOmega.one.toComplex = 1",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L163"
+    },
+    {
+      "name": "ZOmega.toComplex_ofNat",
+      "qualified_name": "TammesRound10Records.ZOmega.toComplex_ofNat",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 166,
+      "signature": "lemma ZOmega.toComplex_ofNat (n : ℕ) : (ZOmega.ofNat n).toComplex = (n : ℂ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L166"
+    },
+    {
+      "name": "ZOmega.toComplex_add",
+      "qualified_name": "TammesRound10Records.ZOmega.toComplex_add",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 169,
+      "signature": "lemma ZOmega.toComplex_add (x y : ZOmega) : (x.add y).toComplex = x.toComplex + y.toComplex",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L169"
+    },
+    {
+      "name": "ZOmega.toComplex_mul",
+      "qualified_name": "TammesRound10Records.ZOmega.toComplex_mul",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 174,
+      "signature": "lemma ZOmega.toComplex_mul (x y : ZOmega) : (x.mul y).toComplex = x.toComplex * y.toComplex",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L174"
+    },
+    {
+      "name": "ZOmega.toComplex_conj",
+      "qualified_name": "TammesRound10Records.ZOmega.toComplex_conj",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 180,
+      "signature": "lemma ZOmega.toComplex_conj (x : ZOmega) : x.conj.toComplex = star x.toComplex",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L180"
+    },
+    {
+      "name": "ZOmega.toComplex_ofExp",
+      "qualified_name": "TammesRound10Records.ZOmega.toComplex_ofExp",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 188,
+      "signature": "lemma ZOmega.toComplex_ofExp (c : Fin 3) : (ZOmega.ofExp c).toComplex = omegaC ^ (c : ℕ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L188"
+    },
+    {
+      "name": "toComplex_sumFin",
+      "qualified_name": "TammesRound10Records.toComplex_sumFin",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 202,
+      "signature": "lemma toComplex_sumFin : ∀ {n : ℕ} (f : Fin n → ZOmega), (sumFin f).toComplex = ∑ i : Fin n, (f i).toComplex | 0, _ => by simp [sumFin, ZOmega.toComplex_zero] | n + 1, f => by rw [sumFin, ZOmega.toComplex_add, toComplex_sumFin, Fin.sum_univ_castSucc] /-- A `k x k` complex Butson-3 weighing matrix of weight `s` over `{0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L202"
+    },
+    {
+      "name": "tStar_eq_inv",
+      "qualified_name": "TammesRound10Records.tStar_eq_inv",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 223,
+      "signature": "lemma tStar_eq_inv {s : ℝ} (hs : 1 ≤ s) : tStar s = 1 / (4 * Real.sqrt s + 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L223"
+    },
+    {
+      "name": "tStar_pos",
+      "qualified_name": "TammesRound10Records.tStar_pos",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 232,
+      "signature": "lemma tStar_pos {s : ℝ} (hs : 1 ≤ s) : 0 < tStar s",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L232"
+    },
+    {
+      "name": "tStar_lt_one",
+      "qualified_name": "TammesRound10Records.tStar_lt_one",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 237,
+      "signature": "lemma tStar_lt_one {s : ℝ} (hs : 1 ≤ s) : tStar s < 1",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L237"
+    },
+    {
+      "name": "tStar_quadratic",
+      "qualified_name": "TammesRound10Records.tStar_quadratic",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 245,
+      "signature": "theorem tStar_quadratic {s : ℝ} (hs : 1 ≤ s) : (16 * s - 1) * (tStar s) ^ 2 + 2 * tStar s - 1 = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L245"
+    },
+    {
+      "name": "tStar_balance",
+      "qualified_name": "TammesRound10Records.tStar_balance",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 255,
+      "signature": "lemma tStar_balance {s : ℝ} (hs : 1 ≤ s) : (1 - tStar s) / (2 * Real.sqrt s) - tStar s = tStar s",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L255"
+    },
+    {
+      "name": "card_antiprismIdx",
+      "qualified_name": "TammesRound10Records.card_antiprismIdx",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 269,
+      "signature": "theorem card_antiprismIdx (k : ℕ) : Fintype.card (AntiprismIdx k) = 6 * k",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L269"
+    },
+    {
+      "name": "realDot_symm",
+      "qualified_name": "TammesRound10Records.realDot_symm",
+      "kind": "lemma",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 277,
+      "signature": "lemma realDot_symm {k : ℕ} (u v : (Fin k → ℂ) × ℝ) : realDot u v = realDot v u",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L277"
+    },
+    {
+      "name": "antiprismVec_unit_norm",
+      "qualified_name": "TammesRound10Records.antiprismVec_unit_norm",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 325,
+      "signature": "theorem antiprismVec_unit_norm {k s : ℕ} {W : Fin k → Fin k → ZOmega} (hs : 1 ≤ s) (hW : IsButson3Weighing k s W) (x : AntiprismIdx k) : realDot (antiprismVec W s x) (antiprismVec W s x) = 1",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L325"
+    },
+    {
+      "name": "antiprismVec_inner_le",
+      "qualified_name": "TammesRound10Records.antiprismVec_inner_le",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 398,
+      "signature": "theorem antiprismVec_inner_le {k s : ℕ} {W : Fin k → Fin k → ZOmega} (hs : 1 ≤ s) (hW : IsButson3Weighing k s W) {x y : AntiprismIdx k} (hxy : x ≠ y) : realDot (antiprismVec W s x) (antiprismVec W s y) ≤ tStar s",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L398"
+    },
+    {
+      "name": "antiprism_subcode",
+      "qualified_name": "TammesRound10Records.antiprism_subcode",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 529,
+      "signature": "theorem antiprism_subcode {k s N : ℕ} {W : Fin k → Fin k → ZOmega} (hs : 1 ≤ s) (hW : IsButson3Weighing k s W) (hN : N ≤ 6 * k) : ∃ X : Fin N → (Fin k → ℂ) × ℝ, (∀ i, realDot (X i) (X i) = 1) ∧ (∀ i j, i ≠ j → realDot (X i) (X j) ≤ tStar s)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L529"
+    },
+    {
+      "name": "butson3_tight_frame_collapse_unique",
+      "qualified_name": "TammesRound10Records.butson3_tight_frame_collapse_unique",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 546,
+      "signature": "theorem butson3_tight_frame_collapse_unique (k s : ℕ) (hk : 2 ≤ k) (hs1 : 1 ≤ s) (hsk : s ≤ k) (hbh : s = k → 3 ∣ k) : k ^ 2 = 4 * s ↔ (k, s) = (2, 1)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L546"
+    },
+    {
+      "name": "bh12_isButson3Weighing",
+      "qualified_name": "TammesRound10Records.bh12_isButson3Weighing",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 596,
+      "signature": "theorem bh12_isButson3Weighing : IsButson3Weighing 12 12 bh12Matrix",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L596"
+    },
+    {
+      "name": "tStar_12_eq",
+      "qualified_name": "TammesRound10Records.tStar_12_eq",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 599,
+      "signature": "theorem tStar_12_eq : tStar 12 = (8 * Real.sqrt 3 - 1) / 191",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L599"
+    },
+    {
+      "name": "tStar_12_quadratic",
+      "qualified_name": "TammesRound10Records.tStar_12_quadratic",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 607,
+      "signature": "theorem tStar_12_quadratic : 191 * (tStar 12) ^ 2 + 2 * tStar 12 - 1 = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L607"
+    },
+    {
+      "name": "tStar_12_bounds",
+      "qualified_name": "TammesRound10Records.tStar_12_bounds",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 611,
+      "signature": "theorem tStar_12_bounds : (67311 / 1000000 : ℝ) < tStar 12 ∧ tStar 12 < (67312 / 1000000 : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L611"
+    },
+    {
+      "name": "record_d25_beats_benchmarks",
+      "qualified_name": "TammesRound10Records.record_d25_beats_benchmarks",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 623,
+      "signature": "theorem record_d25_beats_benchmarks : tStar 12 < (67312 / 1000000 : ℝ) ∧ (67312 / 1000000 : ℝ) < (68627665916 / 1000000000000 : ℝ) ∧ (68627665916 / 1000000000000 : ℝ) < (70498203367 / 1000000000000 : ℝ) ∧ (70498203367 / 1000000000000 : ℝ) < (71653670437 / 1000000000000 : ℝ) ∧ (71653670437 / 1000000000000 : ℝ) < (731238",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L623"
+    },
+    {
+      "name": "record_s24_codes",
+      "qualified_name": "TammesRound10Records.record_s24_codes",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 632,
+      "signature": "theorem record_s24_codes : ∀ N ∈ ({69, 70, 71, 72} : Finset ℕ), ∃ X : Fin N → (Fin 12 → ℂ) × ℝ, (∀ i, realDot (X i) (X i) = 1) ∧ (∀ i j, i ≠ j → realDot (X i) (X j) < (67312 / 1000000 : ℝ))",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L632"
+    },
+    {
+      "name": "paley14_isButson3Weighing",
+      "qualified_name": "TammesRound10Records.paley14_isButson3Weighing",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 662,
+      "signature": "theorem paley14_isButson3Weighing : IsButson3Weighing 14 13 paley14Matrix",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L662"
+    },
+    {
+      "name": "tStar_13_eq",
+      "qualified_name": "TammesRound10Records.tStar_13_eq",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 665,
+      "signature": "theorem tStar_13_eq : tStar 13 = (4 * Real.sqrt 13 - 1) / 207",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L665"
+    },
+    {
+      "name": "tStar_13_quadratic",
+      "qualified_name": "TammesRound10Records.tStar_13_quadratic",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 669,
+      "signature": "theorem tStar_13_quadratic : 207 * (tStar 13) ^ 2 + 2 * tStar 13 - 1 = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L669"
+    },
+    {
+      "name": "tStar_13_bounds",
+      "qualified_name": "TammesRound10Records.tStar_13_bounds",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 673,
+      "signature": "theorem tStar_13_bounds : (64841 / 1000000 : ℝ) < tStar 13 ∧ tStar 13 < (64842 / 1000000 : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L673"
+    },
+    {
+      "name": "record_d29_beats_benchmarks",
+      "qualified_name": "TammesRound10Records.record_d29_beats_benchmarks",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 685,
+      "signature": "theorem record_d29_beats_benchmarks : tStar 13 < (64842 / 1000000 : ℝ) ∧ (64842 / 1000000 : ℝ) < (65598673678 / 1000000000000 : ℝ) ∧ (65598673678 / 1000000000000 : ℝ) < (66870334612 / 1000000000000 : ℝ) ∧ (66870334612 / 1000000000000 : ℝ) < (68320020913 / 1000000000000 : ℝ) ∧ (68320020913 / 1000000000000 : ℝ) < (703546",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L685"
+    },
+    {
+      "name": "record_s28_codes",
+      "qualified_name": "TammesRound10Records.record_s28_codes",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 695,
+      "signature": "theorem record_s28_codes : ∀ N ∈ ({80, 81, 82, 83, 84} : Finset ℕ), ∃ X : Fin N → (Fin 14 → ℂ) × ℝ, (∀ i, realDot (X i) (X i) = 1) ∧ (∀ i j, i ≠ j → realDot (X i) (X j) < (64842 / 1000000 : ℝ))",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L695"
+    },
+    {
+      "name": "paley5_isButson3Weighing",
+      "qualified_name": "TammesRound10Records.paley5_isButson3Weighing",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 717,
+      "signature": "theorem paley5_isButson3Weighing : IsButson3Weighing 5 4 paley5Matrix",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L717"
+    },
+    {
+      "name": "tStar_4_eq",
+      "qualified_name": "TammesRound10Records.tStar_4_eq",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 720,
+      "signature": "theorem tStar_4_eq : tStar 4 = (1 / 9 : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L720"
+    },
+    {
+      "name": "rational_code_s10_n30",
+      "qualified_name": "TammesRound10Records.rational_code_s10_n30",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 727,
+      "signature": "theorem rational_code_s10_n30 : ∃ X : Fin 30 → (Fin 5 → ℂ) × ℝ, (∀ i, realDot (X i) (X i) = 1) ∧ (∀ i j, i ≠ j → realDot (X i) (X j) ≤ (1 / 9 : ℝ))",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L727"
+    },
+    {
+      "name": "bh9_isButson3Weighing",
+      "qualified_name": "TammesRound10Records.bh9_isButson3Weighing",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 741,
+      "signature": "theorem bh9_isButson3Weighing : IsButson3Weighing 9 9 bh9Matrix",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L741"
+    },
+    {
+      "name": "tStar_9_eq",
+      "qualified_name": "TammesRound10Records.tStar_9_eq",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 744,
+      "signature": "theorem tStar_9_eq : tStar 9 = (1 / 13 : ℝ)",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L744"
+    },
+    {
+      "name": "rational_code_s18_n54",
+      "qualified_name": "TammesRound10Records.rational_code_s18_n54",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 751,
+      "signature": "theorem rational_code_s18_n54 : ∃ X : Fin 54 → (Fin 9 → ℂ) × ℝ, (∀ i, realDot (X i) (X i) = 1) ∧ (∀ i j, i ≠ j → realDot (X i) (X j) ≤ (1 / 13 : ℝ))",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L751"
+    },
+    {
+      "name": "s4Cubic_strictMonoOn",
+      "qualified_name": "TammesRound10Records.s4Cubic_strictMonoOn",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 766,
+      "signature": "theorem s4Cubic_strictMonoOn : StrictMonoOn s4Cubic (Set.Ici (1 / 6 : ℝ))",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L766"
+    },
+    {
+      "name": "s4Cubic_isolated_root",
+      "qualified_name": "TammesRound10Records.s4Cubic_isolated_root",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 779,
+      "signature": "theorem s4Cubic_isolated_root : ∃! t : ℝ, t ∈ Set.Ioo (299385 / 1000000 : ℝ) (299386 / 1000000 : ℝ) ∧ s4Cubic t = 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L779"
+    },
+    {
+      "name": "s4_ac_margin",
+      "qualified_name": "TammesRound10Records.s4_ac_margin",
+      "kind": "theorem",
+      "module": "TammesRound10Records",
+      "preprint_slug": "2027-04-tammes-spherical-codes",
+      "file_path": "2027-04-tammes-spherical-codes/TammesRound10Records.lean",
+      "line": 798,
+      "signature": "theorem s4_ac_margin (t : ℝ) (h1 : (1 / 4 : ℝ) < t) (h2 : t < 1) : ((1 + 4 * t) / 5) * ((6 * t - 1) / 5) - ((3 - 8 * t) / 5) ^ 2 > 0",
+      "requires_mathlib": true,
+      "toolchain": "Lean 4.33.1",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "github_url": "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/blob/main/2027-04-tammes-spherical-codes/TammesRound10Records.lean#L798"
     },
     {
       "name": "shell_totals",

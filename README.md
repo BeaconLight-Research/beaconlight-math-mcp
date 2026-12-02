@@ -7,8 +7,9 @@ Runs natively over **both** local `stdio` (`npx -y @beaconlight-research/math-mc
 ## Indexed Mathematical Corpus
 
 - **8 arXiv-ready 2027 Preprints** (`main.pdf` + `main.tex`) across general relativity, extremal combinatorics, algebraic geometry, spectral graph theory, and discrete geometry ([`BeaconLight-Research/beaconlight-lean4-preprints-2027`](https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027)).
-- **13 Standalone Lean 4.33.1 Modules (`259` public proven declarations: `164` theorems + `95` helper lemmas)** verified with `0 sorry`, `0 admit`, `0 native_decide`, and standard Lean 4 kernel axioms only (`propext`, `Classical.choice`, `Quot.sound`).
-- **51 Solved Conjecture & Archive Bundles** (`18` unconditionally closed open conjectures/questions, `9` verified disproofs with explicit counterexamples, and `42` Zenodo-archived manuscripts across 7 public repositories including [`idirectships/solved-conjectures`](https://github.com/idirectships/solved-conjectures)).
+- **14 Standalone Lean 4.33.1 Modules (`308` public proven declarations: `191` theorems + `117` helper lemmas)** verified with `0 sorry`, `0 admit`, `0 native_decide`, and standard Lean 4 kernel axioms only (`propext`, `Classical.choice`, `Quot.sound`), including **`TammesRound10Records.lean`** (`27` public theorems, `22` helper lemmas) certifying **9 strict spherical-code world records** on $S^{24}$ ($d=25, N \in \{69..72\}$, `BH(12,3)`) and $S^{28}$ ($d=29, N \in \{80..84\}$, Paley-3 `CW(14,13)`) over Cohn's `spherical-codes.org`.
+- **4 Palomar-Registry Lean 4.35.0 Repositories** matching `google-deepmind/formal-conjectures` signatures: [`palomar-erdos-1085`](https://github.com/BeaconLight-Research/palomar-erdos-1085) (mechanical + nanoda verified), [`palomar-erdos-503`](https://github.com/BeaconLight-Research/palomar-erdos-503), [`palomar-erdos-1008`](https://github.com/BeaconLight-Research/palomar-erdos-1008), and [`palomar-erdos-78`](https://github.com/BeaconLight-Research/palomar-erdos-78).
+- **51 Solved Conjecture & Archive Bundles** (`18` unconditionally closed open conjectures/questions, `9` verified disproofs with explicit counterexamples, and `42` Zenodo-archived manuscripts across 12 public repositories including [`idirectships/solved-conjectures`](https://github.com/idirectships/solved-conjectures)).
 
 Every entry explicitly separates **unconditional theorems** from **conditional hypotheses** and computational certificate layers.
 
@@ -18,7 +19,7 @@ Every entry explicitly separates **unconditional theorems** from **conditional h
 |---|---|---|
 | `search_papers` | `query`, `msc_code?`, `status?` | Search 2027 preprints, solved conjectures, disproofs, and archive bundles by keyword, MSC2020 code, or resolution status. |
 | `get_paper` | `slug` | Retrieve exact theorem statements, new bounds, prior benchmark comparisons, unconditional vs. conditional scope, Lean 4 modules, and PDF/TeX/GitHub URLs. |
-| `search_lean_theorems` | `query`, `module?` | Search all `259` public Lean 4.33.1 theorems and lemmas across `13` modules with exact file path, line number, signature, and `0 sorry` / standard-axioms metadata. |
+| `search_lean_theorems` | `query`, `module?` | Search all `308` public Lean 4.33.1 theorems and lemmas across `14` modules with exact file path, line number, signature, and `0 sorry` / standard-axioms metadata. |
 | `list_disproofs` | *(none)* | List all verified disproofs and falsified conjectures with exact counterexamples and verification receipts. |
 | `get_bibtex` | `slug` | Generate clean BibTeX and Citation File Format (`CFF 1.2.0`) citations for any paper, bundle, or repository. |
 | `get_verification_guide` | `slug?` | Return 30-second Lean 4.33.1 independent verification commands, axiom audit command, and peer-review contact (`dru@drewgarman.dev`). |

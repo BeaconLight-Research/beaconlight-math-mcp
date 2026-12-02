@@ -160,11 +160,11 @@ const PREPRINT_METADATA = {
     domain: "Discrete Geometry & Spherical Codes",
     status: "unconditional",
     scope:
-      "Unconditional exact algebraic constructions and Lean 4 arithmetic/root-isolation proofs.",
+      "Unconditional exact algebraic constructions and 3 Lean 4.33.1 modules (TammesExactCerts.lean, TammesOrthoplexFamily.lean, TammesRound10Records.lean: 0 sorry, 0 native_decide, standard kernel axioms only), including 27 public theorems and 22 helper lemmas in TammesRound10Records.lean certifying 9 strict spherical-code world records over spherical-codes.org.",
     exact_result:
-      "Delsarte LP sharpness for A(5, 1/5) = 16 and A(6, 1/4) = 27; degree-6 root isolation on S^3 (N = 26); rotated orthoplex antiprism family classifying tight-frame collapse exclusively to cube (2,1) and 5-demicube (4,4).",
+      "9 strict Lean-4-verified spherical-code world records over Cohn's spherical-codes.org via complex Butson-3 / Paley-3 triangle antiprisms: S^24 (d=25, N in {69,70,71,72}) via 2-block circulant BH(12,3) achieving t* = (8*sqrt(3)-1)/191 = 0.067311028589 (beating 0.073124 at N=72) and S^28 (d=29, N in {80,81,82,83,84}) via Paley-3 CW(14,13) achieving t* = (4*sqrt(13)-1)/207 = 0.064841570540 (beating 0.072018 at N=84); rational-Gram antiprism codes on S^10 (N=30, t*=1/9) and S^18 (N=54, t*=1/13); S^4 (N=20) cubic root isolation; Delsarte LP sharpness for A(5, 1/5) = 16 and A(6, 1/4) = 27; degree-6 root isolation on S^3 (N = 26); rotated orthoplex antiprism family classifying tight-frame collapse exclusively to cube (2,1) and 5-demicube (4,4).",
     prior_benchmark:
-      "Delsarte-Goethals-Seidel (1977); Ballinger et al. (2009); Ericson-Zinoviev (2001).",
+      "Cohn's Table of Spherical Codes (spherical-codes.org); Delsarte-Goethals-Seidel (1977); Ballinger et al. (2009); Ericson-Zinoviev (2001).",
     year: 2027,
   },
   "2027-05-borsuk-distlap-polytopes": {
@@ -632,7 +632,35 @@ const PUBLIC_REPOSITORIES = [
     url: PREPRINTS_REPO_URL,
     msc2020: ["83C57", "05C35", "14C30", "05C50", "52C10", "52C17", "68V20"],
     summary:
-      "8 arXiv-ready 2027 preprints and 13 Lean 4.33.1 modules (259 public proven declarations: 164 theorems + 95 helper lemmas; 0 sorry, 0 native_decide, standard axioms only).",
+      "8 arXiv-ready 2027 preprints and 14 Lean 4.33.1 modules (308 public proven declarations: 191 theorems + 117 helper lemmas; 0 sorry, 0 native_decide, standard axioms only), including 9 strict spherical-code world records in TammesRound10Records.lean.",
+  },
+  {
+    slug: "palomar-erdos-1085",
+    url: "https://github.com/BeaconLight-Research/palomar-erdos-1085",
+    msc2020: ["52C10", "05C35", "11N05", "68V20"],
+    summary:
+      "Palomar-Registry Lean 4.35.0 + Mathlib formalization of Erdős Problem #1085 lower bounds (lower_d2 and lower_d4_lenz), verified mechanically and with nanoda (0 sorry, standard axioms).",
+  },
+  {
+    slug: "palomar-erdos-503",
+    url: "https://github.com/BeaconLight-Research/palomar-erdos-503",
+    msc2020: ["52C10", "52C17", "68V20"],
+    summary:
+      "Palomar-Registry Lean 4.35.0 + Mathlib formalization of Erdős Problem #503 isosceles-set lower bounds (general lower_bound plus exact tight bounds R^6 >= 28 and R^8 >= 45).",
+  },
+  {
+    slug: "palomar-erdos-1008",
+    url: "https://github.com/BeaconLight-Research/palomar-erdos-1008",
+    msc2020: ["05C35", "68V20"],
+    summary:
+      "Palomar-Registry Lean 4.35.0 + Mathlib formalization of Erdős Problem #1008 C_4-free subgraph variants (folkman, three_quarters, lower_bound).",
+  },
+  {
+    slug: "palomar-erdos-78",
+    url: "https://github.com/BeaconLight-Research/palomar-erdos-78",
+    msc2020: ["05D10", "05C55", "68V20"],
+    summary:
+      "Palomar-Registry Lean 4.35.0 + Mathlib formalization of Erdős's 1947 non-constructive exponential lower bound for diagonal Ramsey numbers (Erdős Problem #78).",
   },
   {
     slug: "solved-conjectures",

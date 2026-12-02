@@ -62,9 +62,10 @@ describe("beaconlight-math-mcp (InMemory MCP Transport)", () => {
     assert.ok(data1.count >= 1);
     assert.ok(data1.results.some((r: any) => r.slug === "2027-02-erdos-128"));
     assert.equal(data1.corpus_stats.preprints_2027_manuscripts, 8);
-    assert.equal(data1.corpus_stats.lean4_modules_2027, 13);
-    assert.equal(data1.corpus_stats.lean4_theorems_2027, 259);
+    assert.equal(data1.corpus_stats.lean4_modules_2027, 14);
+    assert.equal(data1.corpus_stats.lean4_theorems_2027, 308);
     assert.equal(data1.corpus_stats.zenodo_archived_papers, 42);
+    assert.equal(data1.corpus_stats.public_repositories, 12);
     assert.equal(data1.corpus_stats.visual_walkthroughs, 3);
     const erdos128 = data1.results.find((r: any) => r.slug === "2027-02-erdos-128");
     assert.equal(
@@ -153,14 +154,14 @@ describe("beaconlight-math-mcp (InMemory MCP Transport)", () => {
     }
   });
 
-  it("search_lean_theorems indexes all 259 public Lean 4.33.1 declarations across 13 modules with 0 sorry", async () => {
+  it("search_lean_theorems indexes all 308 public Lean 4.33.1 declarations across 14 modules with 0 sorry", async () => {
     const allRes = await client.callTool({
       name: "search_lean_theorems",
       arguments: { query: "" },
     });
     const allData = parseToolJson(allRes);
-    assert.equal(allData.total_indexed_theorems, 259);
-    assert.equal(allData.count, 259);
+    assert.equal(allData.total_indexed_theorems, 308);
+    assert.equal(allData.count, 308);
     assert.equal(allData.hygiene.sorry_count, 0);
     assert.equal(allData.hygiene.native_decide_count, 0);
     assert.equal(allData.hygiene.custom_axioms, 0);
@@ -252,6 +253,27 @@ describe("beaconlight-math-mcp (InMemory MCP Transport)", () => {
     assert.ok(
       erdos503Data.theorems.some((t: any) => t.name === "erdos_503.variants.R8_lower")
     );
+
+    const tammesR10Res = await client.callTool({
+      name: "search_lean_theorems",
+      arguments: { query: "", module: "TammesRound10Records" },
+    });
+    const tammesR10Data = parseToolJson(tammesR10Res);
+    assert.equal(tammesR10Data.count, 49);
+    assert.equal(
+      tammesR10Data.theorems.filter((t: any) => t.kind === "theorem").length,
+      27
+    );
+    assert.equal(
+      tammesR10Data.theorems.filter((t: any) => t.kind === "lemma").length,
+      22
+    );
+    assert.ok(
+      tammesR10Data.theorems.some((t: any) => t.name === "record_s24_codes")
+    );
+    assert.ok(
+      tammesR10Data.theorems.some((t: any) => t.name === "record_s28_codes")
+    );
   });
 
   it("list_disproofs returns all verified disproofs with exact counterexamples", async () => {
@@ -312,7 +334,7 @@ describe("beaconlight-math-mcp (InMemory MCP Transport)", () => {
     );
     assert.equal(globalData.visual_walkthroughs.length, 3);
     assert.ok(globalData.commands.core_lean_zero_mathlib.length === 2);
-    assert.ok(globalData.commands.mathlib_modules.length === 11);
+    assert.ok(globalData.commands.mathlib_modules.length === 12);
 
     const targetedRes = await client.callTool({
       name: "get_verification_guide",
@@ -341,14 +363,20 @@ describe("beaconlight-math-mcp (Cloudflare Worker Streamable HTTP)", () => {
     assert.equal(healthResp.status, 200);
     const healthJson = (await healthResp.json()) as any;
     assert.equal(healthJson.status, "ok");
-    assert.equal(healthJson.stats.lean4_modules_2027, 13);
-    assert.equal(healthJson.stats.lean4_theorems_2027, 259);
+    assert.equal(healthJson.stats.lean4_modules_2027, 14);
+    assert.equal(healthJson.stats.lean4_theorems_2027, 308);
+    assert.equal(healthJson.stats.public_repositories, 12);
 
     const llmsResp = await worker.fetch(new Request("https://example.com/llms.txt"));
     assert.equal(llmsResp.status, 200);
     const llmsText = await llmsResp.text();
     assert.ok(llmsText.includes("search_lean_theorems"));
     assert.ok(llmsText.includes("dru@drewgarman.dev"));
+    assert.ok(llmsText.includes("TammesRound10Records.lean"));
+    assert.ok(llmsText.includes("https://github.com/BeaconLight-Research/palomar-erdos-1085"));
+    assert.ok(llmsText.includes("https://github.com/BeaconLight-Research/palomar-erdos-503"));
+    assert.ok(llmsText.includes("https://github.com/BeaconLight-Research/palomar-erdos-1008"));
+    assert.ok(llmsText.includes("https://github.com/BeaconLight-Research/palomar-erdos-78"));
     assert.ok(
       llmsText.includes(
         "https://beaconlightresearch.org/blog/erdos-128-beating-the-triangle-record.html"
