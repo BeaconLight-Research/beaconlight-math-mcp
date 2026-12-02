@@ -1,0 +1,60 @@
+{
+  "name": "@beaconlight-research/math-mcp",
+  "version": "0.1.0",
+  "description": "Read-only Model Context Protocol (MCP) server indexing BeaconLight Research's open-access mathematical preprints, Lean 4.33.1 theorems, and solved conjectures.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Drew Garman <dru@drewgarman.dev> (BeaconLight Research)",
+  "homepage": "https://github.com/BeaconLight-Research/beaconlight-math-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BeaconLight-Research/beaconlight-math-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mathematics",
+    "lean4",
+    "formal-verification",
+    "preprints",
+    "conjectures",
+    "spectral-graph-theory",
+    "general-relativity",
+    "discrete-geometry"
+  ],
+  "bin": {
+    "beaconlight-math-mcp": "./dist/stdio.js"
+  },
+  "main": "./dist/server.js",
+  "exports": {
+    ".": "./dist/server.js",
+    "./worker": "./dist/worker.js"
+  },
+  "files": [
+    "dist",
+    "data/corpus.json",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:index": "node scripts/build_index.mjs",
+    "build": "tsc -p tsconfig.json && chmod +x dist/stdio.js",
+    "test": "node --test dist/test/mcp.test.js",
+    "dev:worker": "npx wrangler dev",
+    "deploy:worker": "npx wrangler deploy",
+    "check:opsec": "node scripts/opsec_check.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250401.0",
+    "@types/node": "^22.14.0",
+    "typescript": "^5.8.2"
+  }
+}
