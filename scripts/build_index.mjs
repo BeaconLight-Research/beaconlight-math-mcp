@@ -160,9 +160,9 @@ const PREPRINT_METADATA = {
     domain: "Discrete Geometry & Spherical Codes",
     status: "unconditional",
     scope:
-      "Unconditional exact algebraic constructions and 3 Lean 4.33.1 modules (TammesExactCerts.lean, TammesOrthoplexFamily.lean, TammesRound10Records.lean: 0 sorry, 0 native_decide, standard kernel axioms only), including 27 public theorems and 22 helper lemmas in TammesRound10Records.lean certifying 9 strict spherical-code world records over spherical-codes.org.",
+      "Unconditional exact algebraic constructions and 4 Lean 4.33.1 / 4.35.0 modules (TammesExactCerts.lean, TammesOrthoplexFamily.lean, TammesRound10Records.lean, TammesRound11Records.lean: 0 sorry, 0 native_decide, standard kernel axioms only), including 58 public theorems and 25 helper lemmas across TammesRound10Records.lean and TammesRound11Records.lean certifying 30 strict spherical-code world records over spherical-codes.org.",
     exact_result:
-      "9 strict Lean-4-verified spherical-code world records over Cohn's spherical-codes.org via complex Butson-3 / Paley-3 triangle antiprisms: S^24 (d=25, N in {69,70,71,72}) via 2-block circulant BH(12,3) achieving t* = (8*sqrt(3)-1)/191 = 0.067311028589 (beating 0.073124 at N=72) and S^28 (d=29, N in {80,81,82,83,84}) via Paley-3 CW(14,13) achieving t* = (4*sqrt(13)-1)/207 = 0.064841570540 (beating 0.072018 at N=84); rational-Gram antiprism codes on S^10 (N=30, t*=1/9) and S^18 (N=54, t*=1/13); S^4 (N=20) cubic root isolation; Delsarte LP sharpness for A(5, 1/5) = 16 and A(6, 1/4) = 27; degree-6 root isolation on S^3 (N = 26); rotated orthoplex antiprism family classifying tight-frame collapse exclusively to cube (2,1) and 5-demicube (4,4).",
+      "30 strict Lean-4-verified spherical-code world records over Cohn's spherical-codes.org across d in [25, 32] via universal m-simplex generalized-weighing antiprisms ((4m^2*s - 1)*t^2 + 2t - 1 = 0) and X (+) O_r orthogonal direct-sum lifts: flagship rational-Gram 63-regular code on S^30 (d=31, N=80, t* = 1/19, 19t - 1 = 0) via Paley GW(10,9;Z_4) over F_9 and (+) O_1 (6 records: (31, 78..80), (32, 80..82)); Kronecker CW(15,12) = F_3 (x) CW(5,4) on S^30 (N=90) and (+) O_1 (3 records: (31, 89..90), (32, 92)); 2-block circulant BH(12,3) and (+) O_1, O_2 (9 records: (25, 69..72), (26, 72..74), (27, 75..76), t* = (8*sqrt(3)-1)/191); Paley-3 CW(14,13) and (+) O_1..O_3 (12 records: (29, 80..84), (30, 83..86), (31, 87..88), (32, 90), t* = (4*sqrt(13)-1)/207); rational-Gram codes on S^10 (N=30, t*=1/9) and S^18 (N=54, t*=1/13); S^4 (N=20) cubic root isolation; Delsarte LP sharpness for A(5, 1/5) = 16 and A(6, 1/4) = 27; degree-6 root isolation on S^3 (N = 26); rotated orthoplex antiprism family classifying tight-frame collapse exclusively to cube (2,1) and 5-demicube (4,4).",
     prior_benchmark:
       "Cohn's Table of Spherical Codes (spherical-codes.org); Delsarte-Goethals-Seidel (1977); Ballinger et al. (2009); Ericson-Zinoviev (2001).",
     year: 2027,
@@ -632,7 +632,7 @@ const PUBLIC_REPOSITORIES = [
     url: PREPRINTS_REPO_URL,
     msc2020: ["83C57", "05C35", "14C30", "05C50", "52C10", "52C17", "68V20"],
     summary:
-      "8 arXiv-ready 2027 preprints and 14 Lean 4.33.1 modules (308 public proven declarations: 191 theorems + 117 helper lemmas; 0 sorry, 0 native_decide, standard axioms only), including 9 strict spherical-code world records in TammesRound10Records.lean.",
+      "8 arXiv-ready 2027 preprints and 15 Lean 4.33.1 modules (342 public proven declarations: 222 theorems + 120 helper lemmas; 0 sorry, 0 native_decide, standard axioms only), including 30 strict spherical-code world records across TammesRound10Records.lean and TammesRound11Records.lean.",
   },
   {
     slug: "palomar-erdos-1085",
